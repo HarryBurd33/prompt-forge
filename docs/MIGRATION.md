@@ -21,9 +21,11 @@ Rollback verifies both trees and ownership, refuses changes made after upgrade, 
 ## Optional global recommendation rule
 
 ```sh
-python3 scripts/recommendation_rule.py install --codex-home ~/.codex --skill-path ~/.codex/skills/prompt-forge
+python3 scripts/recommendation_rule.py install --codex-home ~/.codex
 python3 scripts/recommendation_rule.py remove --codex-home ~/.codex
 ```
+
+The helper checks the personal install at `~/.agents/skills/prompt-forge` first and uses the legacy `~/.codex/skills/prompt-forge` when the personal folder is absent. Pass `--skill-path` to select a custom installation.
 
 `--codex-home` defaults to `CODEX_HOME` or `~/.codex`. The explicit `--skill-path` is the actual installed folder. The template `skills/prompt-forge/resources/recommendation-rule.md` has exactly one render variable, `{{SKILL_PATH}}`; the helper replaces it with the absolute installed `SKILL.md` path. The helper uses Codex's nonempty global `AGENTS.override.md` in preference to `AGENTS.md`; it does not modify project rules, configuration, or provider permissions. If precedence changes after installation, it refuses and asks for manual reconciliation rather than editing an ineffective file.
 

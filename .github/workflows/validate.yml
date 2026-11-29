@@ -1,0 +1,44 @@
+name: Validate Prompt Forge
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            python: '3.9'
+          - os: windows-latest
+            python: '3.13'
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify the clean checkout package
+        run: python scripts/package.py --check
+      - name: Run the full Linux suite
+        if: runner.os == 'Linux'
+        run: python -m unittest discover -s tests -v
+      - name: Check Windows packaging and the default install and rule
+        if: runner.os == 'Windows'
+        env:
+          PYTHONPATH: tests
+        run: >-
+          python -m unittest -v
+          test_distribution.DistributionTests.test_autocrlf_checkout_preserves_release_and_install_bytes
+          test_distribution.DistributionTests.test_archive_bytes_ignore_host_zip_metadata_default
+          test_upgrade_rule.UpgradeRuleTests.test_rule_finds_default_and_legacy_installations

@@ -125,6 +125,7 @@ def archive_bytes(files):
             if parts.is_absolute() or '..' in parts.parts or '\\' in name:
                 raise ValueError('Unsafe archive path: ' + name)
             info = zipfile.ZipInfo('prompt-forge/' + name, date_time=(2026, 10, 18, 0, 0, 0))
+            info.create_system = 3
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             z.writestr(info, data)

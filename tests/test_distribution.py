@@ -8,6 +8,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -117,11 +118,11 @@ class DistributionTests(unittest.TestCase):
         self.command('package.py', '--check')
         skill = self.repo / 'skills/prompt-forge/SKILL.md'
         original = skill.read_text()
-        skill.write_text(original + '\n[missing](references/missing.md)\n')
+        skill.write_bytes((original + '\n[missing](references/missing.md)\n').encode('utf-8'))
         self.assertIn('link', self.command('package.py', '--check', success=False).stderr.lower())
-        skill.write_text(original + '\n[outside](../../LICENSE)\n')
+        skill.write_bytes((original + '\n[outside](../../LICENSE)\n').encode('utf-8'))
         self.assertIn('escaping', self.command('package.py', '--check', success=False).stderr.lower())
-        skill.write_text(original)
+        skill.write_bytes(original.encode('utf-8'))
         alias = self.repo / 'skills/adaptive-prompt-builder/SKILL.md'
         alias.write_text(alias.read_text() + '\ndrift\n')
         self.assertIn('drift', self.command('package.py', '--check', success=False).stderr.lower())
@@ -161,8 +162,39 @@ class DistributionTests(unittest.TestCase):
             digest, name = line.split('  ', 1)
             self.assertEqual(digest, hashlib.sha256((self.repo / 'dist' / name).read_bytes()).hexdigest())
         skill = self.repo / 'skills/prompt-forge/SKILL.md'
-        skill.write_text(skill.read_text().replace('0.4.0', '9.9.9'))
+        skill.write_bytes(skill.read_bytes().replace(b'0.4.0', b'9.9.9'))
         self.assertIn('version', self.command('package.py', '--check', success=False).stderr.lower())
+
+    @unittest.skipUnless(shutil.which('git'), 'requires Git checkout support')
+    def test_autocrlf_checkout_preserves_release_and_install_bytes(self):
+        def git(*args):
+            subprocess.run(['git', '-C', str(self.repo), '-c', 'core.autocrlf=true', *args],
+                           check=True, capture_output=True)
+
+        git('init', '-q')
+        git('add', '.gitattributes', 'scripts', 'skills', 'portable', 'dist')
+        checkout = self.base / 'checkout'
+        git('checkout-index', '-a', '--prefix=' + checkout.as_posix() + '/')
+        self.repo = checkout
+        self.command('package.py', '--check')
+        self.install()
+        self.assertEqual(hashes(self.root / 'prompt-forge'), hashes(self.repo / 'skills/prompt-forge'))
+
+    def test_archive_bytes_ignore_host_zip_metadata_default(self):
+        spec = importlib.util.spec_from_file_location('distribution_package', self.repo / 'scripts/package.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        original_type = zipfile.ZipInfo
+
+        class WindowsZipInfo(original_type):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                self.create_system = 0
+
+        files = module.canonical_files()
+        with patch.object(zipfile, 'ZipInfo', WindowsZipInfo):
+            built = module.archive_bytes(files)
+        self.assertEqual(built, (self.repo / 'dist/prompt-forge-v0.4.0.zip').read_bytes())
 
 
 if __name__ == '__main__':

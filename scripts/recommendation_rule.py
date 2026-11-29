@@ -176,9 +176,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['install', 'remove'])
     parser.add_argument('--codex-home', type=Path, default=Path(os.environ.get('CODEX_HOME', str(Path.home() / '.codex'))))
-    parser.add_argument('--skill-path', type=Path, default=Path.home() / '.codex/skills/prompt-forge')
+    parser.add_argument('--skill-path', type=Path, help='Installed prompt-forge folder (defaults to the personal installation)')
     args = parser.parse_args()
-    manage(args.codex_home, args.skill_path, args.action == 'remove')
+    skill = args.skill_path
+    if skill is None:
+        skill = Path.home() / '.agents/skills/prompt-forge'
+        legacy = Path.home() / '.codex/skills/prompt-forge'
+        if not skill.exists() and (legacy / 'SKILL.md').is_file():
+            skill = legacy
+    manage(args.codex_home, skill, args.action == 'remove')
 
 
 if __name__ == '__main__':

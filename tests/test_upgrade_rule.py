@@ -3,6 +3,7 @@ import hashlib
 import importlib.util
 from unittest.mock import patch
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -40,6 +41,22 @@ class UpgradeRuleTests(unittest.TestCase):
     def rule(self, action='install', ok=True):
         return self.command('recommendation_rule.py', action, '--codex-home', self.home,
                             '--skill-path', self.skill, ok=ok)
+
+    def test_rule_finds_default_and_legacy_installations(self):
+        with patch.dict(os.environ, {'HOME': str(self.base), 'USERPROFILE': str(self.base)}):
+            os.environ.pop('CODEX_HOME', None)
+            self.command('install.py')
+            self.command('recommendation_rule.py', 'install')
+            skill = self.base / '.agents/skills/prompt-forge'
+            target = self.base / '.codex/AGENTS.md'
+            self.assertIn(str(skill / 'SKILL.md'), target.read_text(encoding='utf-8'))
+            self.command('recommendation_rule.py', 'remove')
+            self.assertEqual(b'', target.read_bytes())
+            legacy = self.base / '.codex/skills/prompt-forge'
+            legacy.parent.mkdir(parents=True)
+            skill.rename(legacy)
+            self.command('recommendation_rule.py', 'install')
+            self.assertIn(str(legacy / 'SKILL.md'), target.read_text(encoding='utf-8'))
 
     def old(self):
         self.root.mkdir(parents=True)

@@ -58,7 +58,7 @@ Upgrading Adaptive Prompt Builder? Use `--migrate` and read [migration and rollb
 Skill metadata does not prove universal activation. To add a small recommendation rule to Codex's effective global instructions, after installing the skill:
 
 ```sh
-python3 scripts/recommendation_rule.py install --codex-home ~/.codex --skill-path ~/.codex/skills/prompt-forge
+python3 scripts/recommendation_rule.py install --codex-home ~/.codex
 python3 scripts/recommendation_rule.py remove --codex-home ~/.codex
 ```
 
@@ -142,6 +142,8 @@ python3 scripts/package.py
 python3 scripts/package.py --check
 python3 -m unittest discover -s tests -v
 ```
+
+GitHub Actions verifies the checked-in package on Linux and Windows. It runs the full maintenance suite on Linux and the packaging and default install-to-rule checks on Windows. The installation tests use temporary homes.
 
 The canonical instructions generate the compatibility copy, both portable files, ZIP, and checksums. [AGENTS.md](AGENTS.md) preserves the usage-saving and independent-evaluation policy. MIT licensed; the adapted Skill Forge example's notices remain in [LICENSE](LICENSE).
 

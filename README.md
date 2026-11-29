@@ -58,7 +58,7 @@ Upgrading Adaptive Prompt Builder? Use `--migrate` and read [migration and rollb
 Skill metadata does not prove universal activation. To add a small recommendation rule to Codex's effective global instructions, after installing the skill:
 
 ```sh
-python3 scripts/recommendation_rule.py install --codex-home ~/.codex --skill-path ~/.codex/skills/prompt-forge
+python3 scripts/recommendation_rule.py install --codex-home ~/.codex
 python3 scripts/recommendation_rule.py remove --codex-home ~/.codex
 ```
 

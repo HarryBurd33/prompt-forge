@@ -143,6 +143,8 @@ python3 scripts/package.py --check
 python3 -m unittest discover -s tests -v
 ```
 
+GitHub Actions verifies the checked-in package on Linux and Windows. It runs the full maintenance suite on Linux and the packaging and default install-to-rule checks on Windows. The installation tests use temporary homes.
+
 The canonical instructions generate the compatibility copy, both portable files, ZIP, and checksums. [AGENTS.md](AGENTS.md) preserves the usage-saving and independent-evaluation policy. MIT licensed; the adapted Skill Forge example's notices remain in [LICENSE](LICENSE).
 
 Recent evidence: [sessions 1–5 follow-up](docs/FOLLOWUP-VALIDATION-2026-11-11.md), including private cloud recalculation, a fresh GitHub receiver and bounded portability controls.

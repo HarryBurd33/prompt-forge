@@ -6,6 +6,8 @@ The release adds the first-turn “Draft now” cue and successful-stage checkpo
 
 The [validation record](docs/VALIDATION-v0.5.0.md) lists each product, its actual result, limitations and remaining smoke tests. The [behavioral evidence](evals/v0.5.0/REPORT.md) includes observed outputs and frozen criteria. The runtime ZIP is [prompt-forge-v0.5.0.zip](dist/prompt-forge-v0.5.0.zip). The SHA-256 digest is `bff65088b39e9af688e2771107a323b38a4bb928b4ff917c2dda2b3ca9cd382f`.
 
+GitHub metadata readback confirmed public visibility, the updated description, and 20 repository Topics. The update retained the existing 15 and added `chatgpt`, `claude-code`, `gemini`, `qwen` and `open-weight-models`. The [release pull request](https://github.com/HarryBurd33/prompt-forge/pull/3) carries the required Linux and Windows checks.
+
 ## Historical v0.4.0 release handoff
 
 The accepted upgrade puts the complete project outline, bounded task assignments, model and reasoning effort, acceptance/review, escalation and checkpoint instructions inside the final copyable prompt. It asks once after refinement unless routing is already requested, declined or settled by standing preference. Immediate drafting, explicit model choices, corrected answers and prompt-only scope remain controlling.

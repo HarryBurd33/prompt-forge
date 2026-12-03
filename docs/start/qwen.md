@@ -21,6 +21,20 @@ The signed-out browser reached age verification after Send on December 3, 2026. 
 
 ## Run a Qwen model locally
 
-For a lightweight local test, use **Qwen3-0.6B Q8_0** with **llama.cpp**. Download the 639 MB GGUF and use the [local CLI steps](other-models.md#start-with-an-idea) with `Qwen3-0.6B-Q8_0.gguf` as your model file. This model ran the prefilled test and retained the corrected workbook filename and audience, but skipped the opening question and cue and failed to produce a complete standalone workbook prompt. Use the browser route or try a stronger local model if you encounter those gaps. [Official Qwen GGUF](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF).
+For a short prompt-writing exchange, use **Qwen2.5-3B-Instruct Q4_K_M** with **llama.cpp**. Download the 2.1 GB GGUF and launch a fresh interactive chat with the command below, substituting your model path. This model missed several requirements of the complete first message. The two short messages below worked as a limited alternative. [Official Qwen GGUF](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/blob/main/qwen2.5-3b-instruct-q4_k_m.gguf) · [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/blob/main/LICENSE).
+
+```sh
+./llama-cli -m /path/to/qwen2.5-3b-instruct-q4_k_m.gguf -c 8192
+```
+
+Send one message at a time.
+
+> Help me write a prompt for another assistant. My idea is to make volunteer handovers easier. Ask me one question about the handover and wait for my answer.
+
+After it asks a question, send your answer and ask for the prompt. The tested example was:
+
+> The incoming shift lead needs an Excel workbook named Shift.xlsx. Give me only the standalone prompt that tells another assistant to create and check that workbook.
+
+The model returned a short creation and check prompt with `Shift.xlsx` and four proposed sheets. It omitted the incoming shift lead from the final prompt, so review and add any missing audience or constraints before reuse. Save the transcript if you need to resume. This short exchange covers question, answer and drafting. Use the full workflow on a more capable host for routing and handoffs. [Validation record](../VALIDATION-v0.5.0.md).
 
 For a larger local option, install and start Ollama, then run `ollama run qwen3.5:4b`. The local **Qwen3.5-4B** download is about 3.3–4.0 GB depending on the available build. Use the [Ollama multiline entry and resume steps](other-models.md#use-an-existing-ollama-setup). [Ollama model listing](https://ollama.com/library/qwen3.5:4b).

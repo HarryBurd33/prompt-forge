@@ -15,7 +15,7 @@ Pick the **product you open**. A model name identifies what answers inside that 
 | Claude Code | Install the project skill and invoke `/prompt-forge` | [Claude Code](docs/start/claude-code.md) |
 | Gemini in a browser | Open a new Gemini chat and paste one message | [Gemini chat](docs/start/gemini.md) |
 | Google AI Studio | Start a playground chat on your authorized tier | [AI Studio](docs/start/ai-studio.md) |
-| Qwen Chat | Open the Qwen chat composer | [Qwen](docs/start/qwen.md) |
+| Qwen Chat or a local Qwen model | Open Qwen Chat, or use the tested short exchange in llama.cpp | [Qwen](docs/start/qwen.md) |
 | Kimi | Open a Kimi chat and select a chat model | [Kimi](docs/start/kimi.md) |
 | Amazon Ergo | Select Ergo-1.0 in the Amazon Bedrock playground | [Ergo on Bedrock](docs/start/ergo.md) |
 | Another instruction-following model | Run an instruction-tuned GGUF with llama.cpp | [Local runner and adaptation recipe](docs/start/other-models.md) |

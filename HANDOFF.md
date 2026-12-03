@@ -8,6 +8,8 @@ The [validation record](docs/VALIDATION-v0.5.0.md) lists each product, its actua
 
 GitHub metadata readback confirmed public visibility, the updated description, and 20 repository Topics. The update retained the existing 15 and added `chatgpt`, `claude-code`, `gemini`, `qwen` and `open-weight-models`. The [release pull request](https://github.com/HarryBurd33/prompt-forge/pull/3) carries the required Linux and Windows checks.
 
+The December 3 follow-up brought live coverage to nine of the eleven product guides. Claude chat, AI Studio, Qwen Chat and Kimi Web returned prompts. Claude Code subscription access and metered Bedrock inference remain outstanding. The [validation report](docs/VALIDATION-v0.5.0.md#follow-up-on-six-product-routes) records the Qwen blueprint repair, the guest CAPTCHA during resume and the Kimi model tested.
+
 ## Historical v0.4.0 release handoff
 
 The accepted upgrade puts the complete project outline, bounded task assignments, model and reasoning effort, acceptance/review, escalation and checkpoint instructions inside the final copyable prompt. It asks once after refinement unless routing is already requested, declined or settled by standing preference. Immediate drafting, explicit model choices, corrected answers and prompt-only scope remain controlling.

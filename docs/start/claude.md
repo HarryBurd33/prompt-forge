@@ -6,14 +6,14 @@ Open the [first-message text](../../portable/start.txt). On GitHub, choose **Cop
 
 ## Refine and finish
 
-For the sample idea, expect one focused question about the handover and a **Draft now** shortcut. Answer in your own words. To test a correction and get a draft immediately, send:
+For the sample idea, expect a question about the handover and a **Draft now** shortcut. Answer the decision that matters most; in the live check, Claude bundled several questions into its opening. To test a correction and get a draft immediately, send:
 
 > Actually, make it an Excel workbook for the incoming shift lead. Save as Shift.xlsx. Draft now.
 
 Check the copyable prompt for the workbook format, `Shift.xlsx`, and the incoming shift lead. Use `Finalize. Prompt only.` when the prompt is ready. To make the workbook later, paste the finished prompt into an assistant with file tools and ask it to carry it out.
 
-**Resume elsewhere.** Before leaving an unfinished interview, say `Save a brief` and copy the reply. In a fresh chat, replace the example idea at the end of the starter with that brief and send the combined message. The next question should address the remaining decision. For a longer interview with the complete reference material, paste the [extended instructions](../../portable/prompt-forge.md) and your idea or brief together.
+**Resume elsewhere.** Before leaving an unfinished interview, say `Save a brief` and copy the reply. In a fresh chat, replace the example idea at the end of the starter with that brief and send the combined message. The live check retained the brief's scope after resuming. For a longer interview with the complete reference material, paste the [extended instructions](../../portable/prompt-forge.md) and your idea or brief together.
 
-[Product test results and remaining smoke checks](../VALIDATION-v0.5.0.md)
+## Live check
 
-If you cannot sign in to Claude, the [ordinary ChatGPT guide](chatgpt.md) uses the same first message. In the live Claude chat check, the opening bundled several questions. You can answer just the one that matters or send the workbook correction immediately.
+On December 3, 2026, Claude chat completed the first-message, correction, save-brief and fresh-chat resume flow. The resumed brief retained scope. When given `Finalize. Prompt only.`, Claude still added a sentence before its copyable prompt block. If you need prompt-only text, copy the block; if necessary, ask again: `Return exactly the standalone prompt and nothing else.` See [product test results](../VALIDATION-v0.5.0.md). If you cannot sign in to Claude, the [ordinary ChatGPT guide](chatgpt.md) uses the same first message.

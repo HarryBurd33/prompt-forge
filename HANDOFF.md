@@ -1,4 +1,12 @@
-# Prompt Forge v0.4.0 release handoff
+# Prompt Forge v0.5.0 release handoff
+
+Start with the [product quickstarts](README.md#start-here). Native installations load the canonical skill directory. One-chat users can copy [the first message](portable/start.txt) and replace its example idea before sending.
+
+The release adds the first-turn “Draft now” cue and successful-stage checkpoints in routed prompts. The native comparison passed 8/8 cases versus 7/8 at v0.4.0. The actual personal installation and new ZIP matched all seven canonical files, and the owned backup matched all seven prior files. Use the [migration instructions](docs/MIGRATION.md) and the exact backup path printed by the helper if you need to roll back.
+
+The [validation record](docs/VALIDATION-v0.5.0.md) lists each product, its actual result, limitations and remaining smoke tests. The [behavioral evidence](evals/v0.5.0/REPORT.md) includes observed outputs and frozen criteria. The runtime ZIP is [prompt-forge-v0.5.0.zip](dist/prompt-forge-v0.5.0.zip). The SHA-256 digest is `bff65088b39e9af688e2771107a323b38a4bb928b4ff917c2dda2b3ca9cd382f`.
+
+## Historical v0.4.0 release handoff
 
 The accepted upgrade puts the complete project outline, bounded task assignments, model and reasoning effort, acceptance/review, escalation and checkpoint instructions inside the final copyable prompt. It asks once after refinement unless routing is already requested, declined or settled by standing preference. Immediate drafting, explicit model choices, corrected answers and prompt-only scope remain controlling.
 

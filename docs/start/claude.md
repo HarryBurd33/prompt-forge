@@ -16,4 +16,4 @@ Check the copyable prompt for the workbook format, `Shift.xlsx`, and the incomin
 
 [Product test results and remaining smoke checks](../VALIDATION-v0.5.0.md)
 
-If you cannot sign in to Claude, the [ordinary ChatGPT guide](chatgpt.md) uses the same first message. An authenticated Claude conversation is still needed for the Claude smoke check.
+If you cannot sign in to Claude, the [ordinary ChatGPT guide](chatgpt.md) uses the same first message. In the live Claude chat check, the opening bundled several questions. You can answer just the one that matters or send the workbook correction immediately.

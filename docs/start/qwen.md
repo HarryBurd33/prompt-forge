@@ -1,23 +1,27 @@
 # Prompt Forge in Qwen Chat
 
-Open [Qwen Chat](https://chat.qwen.ai/) and use your existing account. Qwen Chat is the browser product. **Qwen3.7-Plus** is the model shown in its picker when this guide was checked. If the site asks for age verification, complete it before you start the chat. If the model label differs, use an available chat model and record its displayed name when testing.
+Open [Qwen Chat](https://chat.qwen.ai/). In the live check, guest mode was available after the birth-year check, so sign-in was not required. Qwen Chat is the browser product. **Qwen3.7-Plus** is the model shown in its picker when this guide was checked. If the site asks for age verification, complete it before you start the chat. If the model label differs, use an available chat model and record its displayed name when testing.
 
 ## Start with an idea
 
 1. In a fresh chat, paste the entire [first message](../../portable/start.txt). Try the prefilled volunteer-handover idea or replace the final line with your own. Send the whole message once.
-2. For the prefilled idea, expect one focused question and a cue that you can say `Draft now`. Answer with the detail that matters. Use this reply to try an immediate correction and draft.
+2. For the prefilled idea, expect a question about the organization and desired format, plus a cue that you can say `Draft now`. The live answer bundled those details into one turn; answer with the detail that matters. Use this reply to try an immediate correction and draft.
 
    > Actually, make it an Excel workbook for the incoming shift lead. Save as Shift.xlsx. Draft now.
 
-3. Check that the response gives you a standalone prompt specifying `Shift.xlsx` and the incoming shift lead, with any assumptions labeled. Continue refining if needed, then send `Finalize. Prompt only.` Copy the prompt into a file or a fresh chat. Ask that receiving assistant to execute it when you want the workbook created.
+3. The first draft may describe a workbook blueprint rather than require a real file. To finalize a prompt that explicitly requests the workbook attachment, send:
+
+   > Revise the standalone prompt so the receiving assistant must create and attach the actual Shift.xlsx file for the incoming shift lead. A blueprint or implementation guide is insufficient. Finalize. Prompt only.
+
+   Check that the resulting prompt requires creating and attaching `Shift.xlsx` for the incoming shift lead. Copy the prompt into a file or a fresh chat. Ask that receiving assistant to execute it when you want the workbook created.
 
 ## Resume
 
-Reopen the same chat, or ask `Save a copyable brief.` and save the reply. In a fresh chat, paste the first message with its final idea line replaced by `Resume from this brief:` followed by your saved brief. [Extended instructions](../../portable/prompt-forge.md) are available for more detailed refinement and handoffs.
+Reopen the same chat, or ask `Save a copyable brief.` and save the reply. In the guest test this step triggered a slider CAPTCHA before the brief appeared. In a fresh chat, paste the first message with its final idea line replaced by `Resume from this brief:` followed by your saved brief. [Extended instructions](../../portable/prompt-forge.md) are available for more detailed refinement and handoffs.
 
-## Check this route
+## Live check
 
-The signed-out browser reached age verification after Send on December 3, 2026. Once your account is ready, run steps 1–3 with the prefilled example. Check the question and cue, the immediate draft with the corrected format and filename, and the final single prompt. Record the displayed model and date in the [validation record](../VALIDATION-v0.5.0.md).
+On December 3, 2026, Qwen3.7-Plus replied in guest mode after the birth-year check. It bundled a question about the volunteer organization and desired format, and offered **Draft now**. After the workbook correction, the first draft specified a five-sheet blueprint. The finalization message above changed the standalone prompt to require creation and attachment of the actual workbook. This route is live-tested with that finalization step; copying the first draft alone may leave the output at blueprint level. See the [validation record](../VALIDATION-v0.5.0.md).
 
 ## Run a Qwen model locally
 

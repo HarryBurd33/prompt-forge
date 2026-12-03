@@ -1,0 +1,12 @@
+{
+  "portable/adaptive-prompt-builder.md": "0fe0a33f4196de72b8a8b39c560586d2346aebb208e50c266d6c99d4f0211941",
+  "portable/prompt-forge.md": "d36f33e0beee7cb001f1c4ce3428110b543a291764d9b951925ed9c76157306b",
+  "portable/start.txt": "fe4bcb1c760a01274063fc4cff4bbeb888b4489b13b66e87233eecaa281beca7",
+  "skills/prompt-forge/LICENSE": "8e51a3d1476cb7497704932e1511fc78c46c12ee900a121907ec178321cf7d28",
+  "skills/prompt-forge/SKILL.md": "8f7527ced4ad8c3a6e6fc05246b5b8d0915f7188a4cb2b1ba7e8a7048a57c6cf",
+  "skills/prompt-forge/references/artifact-contracts.md": "49bc2b8a352d75cb4cf4216d7d661b469bb8caf234142b7ee16304b66c311b76",
+  "skills/prompt-forge/references/routing-and-companions.md": "d98296786debf019b3d3b332162ecacdd124db0d705f14fe4c8bf494914dea4b",
+  "skills/prompt-forge/references/skill-forge-handoff.md": "c469e090eb65c9ec9cd7507aba6b75deb27ca58d5682f70f035995e7d99d0a15",
+  "skills/prompt-forge/resources/recommendation-rule.md": "e4b3c1256b7c367b378d9bb2049e435c9e7189c84081947779ce78501e5092d7",
+  "skills/prompt-forge/templates/brief.md": "db87f0d96d928232c309c566f0e2ae94def058e2078331b840bbd1f2720925aa"
+}

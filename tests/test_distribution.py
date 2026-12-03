@@ -127,6 +127,34 @@ class DistributionTests(unittest.TestCase):
         alias.write_text(alias.read_text() + '\ndrift\n')
         self.assertIn('drift', self.command('package.py', '--check', success=False).stderr.lower())
 
+    def test_start_here_routes_have_reachable_files(self):
+        # Check the published paths readers follow, including each guide's next links.
+        import re
+        from urllib.parse import unquote, urlsplit
+        home = self.repo / 'README.md'
+        start = home.read_text(encoding='utf-8').split('## Start here', 1)[1].split('## ', 1)[0]
+        paths = set(re.findall(r'\[[^\]]+\]\((docs/start/[^)]+)\)', start))
+        expected = {'codex', 'chatgpt-work', 'chatgpt', 'claude', 'claude-code', 'gemini',
+                    'ai-studio', 'qwen', 'kimi', 'ergo', 'other-models'}
+        self.assertEqual({Path(name).stem for name in paths}, expected)
+        for name in paths:
+            guide = self.repo / name
+            content = guide.read_text(encoding='utf-8')
+            for target in re.findall(r'\[[^\]]+\]\(([^)]+)\)', content):
+                url = urlsplit(target)
+                if not url.scheme and url.path:
+                    self.assertTrue((guide.parent / unquote(url.path)).is_file(), (name, target))
+
+    def test_first_message_is_a_complete_plain_text_turn(self):
+        message = (self.repo / 'portable/start.txt').read_text(encoding='utf-8')
+        self.assertTrue(message.endswith('My idea: I want to make volunteer handovers easier.\n'))
+        self.assertLessEqual(len(message), 1500)
+        self.assertNotIn('](', message)
+        for term in ('Draft now', 'Skill Forge', 'Agent Forge', 'copyable handoff', 'dependency-ordered'):
+            self.assertIn(term, message)
+        (self.repo / 'portable/start.txt').write_text('stale private copy')
+        self.assertIn('start.txt', self.command('package.py', '--check', success=False).stderr)
+
     def test_portable_resolves_nested_resource_links(self):
         self.command('package.py')
         for name in ('prompt-forge', 'adaptive-prompt-builder'):
@@ -138,7 +166,8 @@ class DistributionTests(unittest.TestCase):
     def test_historical_archives_preserved_and_drift_refused(self):
         historical = [self.repo / 'dist/adaptive-prompt-builder-v0.1.0.zip',
                       self.repo / 'dist/prompt-forge-v0.2.0.zip',
-                      self.repo / 'dist/prompt-forge-v0.3.0.zip']
+                      self.repo / 'dist/prompt-forge-v0.3.0.zip',
+                      self.repo / 'dist/prompt-forge-v0.4.0.zip']
         before = {p: p.read_bytes() for p in historical}
         self.command('package.py')
         for path in historical:
@@ -147,7 +176,7 @@ class DistributionTests(unittest.TestCase):
         self.assertIn('frozen v0.2.0', self.command('package.py', '--check', success=False).stderr.lower())
 
     def test_zip_is_safe_complete_deterministic_and_versioned(self):
-        archive = self.repo / 'dist/prompt-forge-v0.4.0.zip'
+        archive = self.repo / 'dist/prompt-forge-v0.5.0.zip'
         original = archive.read_bytes()
         self.command('package.py')
         self.assertEqual(original, archive.read_bytes())
@@ -162,7 +191,7 @@ class DistributionTests(unittest.TestCase):
             digest, name = line.split('  ', 1)
             self.assertEqual(digest, hashlib.sha256((self.repo / 'dist' / name).read_bytes()).hexdigest())
         skill = self.repo / 'skills/prompt-forge/SKILL.md'
-        skill.write_bytes(skill.read_bytes().replace(b'0.4.0', b'9.9.9'))
+        skill.write_bytes(skill.read_bytes().replace(b'0.5.0', b'9.9.9'))
         self.assertIn('version', self.command('package.py', '--check', success=False).stderr.lower())
 
     @unittest.skipUnless(shutil.which('git'), 'requires Git checkout support')
@@ -194,7 +223,7 @@ class DistributionTests(unittest.TestCase):
         files = module.canonical_files()
         with patch.object(zipfile, 'ZipInfo', WindowsZipInfo):
             built = module.archive_bytes(files)
-        self.assertEqual(built, (self.repo / 'dist/prompt-forge-v0.4.0.zip').read_bytes())
+        self.assertEqual(built, (self.repo / 'dist/prompt-forge-v0.5.0.zip').read_bytes())
 
 
 if __name__ == '__main__':

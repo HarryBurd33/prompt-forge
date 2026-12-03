@@ -78,22 +78,27 @@ class UpgradeRuleTests(unittest.TestCase):
         self.assertEqual(tree(self.skill), before)
         self.install('--rollback', backup, ok=False)
 
-    def test_v030_upgrade_preserves_backup_and_round_trips(self):
-        self.root.mkdir(parents=True)
-        with zipfile.ZipFile(REPO / 'dist/prompt-forge-v0.3.0.zip') as z:
-            z.extractall(self.root)
-        before = tree(self.skill)
-        self.install(ok=False)
-        self.assertEqual(tree(self.skill), before)
-        self.install('--upgrade')
-        self.assertEqual(tree(self.skill), tree(REPO / 'skills/prompt-forge'))
-        backup = next(p for p in (self.home / '.prompt-forge-backups').iterdir() if p.is_dir())
-        self.assertTrue(backup.name.startswith('prompt-forge-v0.3.0-'))
-        self.assertEqual(tree(backup), before)
-        self.install('--upgrade')
-        self.assertEqual(len(list((self.home / '.prompt-forge-backups').glob('*.json'))), 1)
-        self.install('--rollback', backup)
-        self.assertEqual(tree(self.skill), before)
+    def test_previous_versions_upgrade_back_up_and_round_trip(self):
+        for version in ('0.3.0', '0.4.0'):
+            with self.subTest(version=version):
+                self.home = self.base / version
+                self.root = self.home / 'skills'
+                self.skill = self.root / 'prompt-forge'
+                self.root.mkdir(parents=True)
+                with zipfile.ZipFile(REPO / ('dist/prompt-forge-v' + version + '.zip')) as z:
+                    z.extractall(self.root)
+                before = tree(self.skill)
+                self.install(ok=False)
+                self.install('--upgrade')
+                self.assertEqual(tree(self.skill), tree(REPO / 'skills/prompt-forge'))
+                backups = self.home / '.prompt-forge-backups'
+                backup = next(p for p in backups.iterdir() if p.is_dir())
+                self.assertTrue(backup.name.startswith('prompt-forge-v' + version + '-'))
+                self.assertEqual(tree(backup), before)
+                self.install('--upgrade')
+                self.assertEqual(len(list(backups.glob('*.json'))), 1)
+                self.install('--rollback', backup)
+                self.assertEqual(tree(self.skill), before)
 
     def test_v030_customization_and_changed_rollback_refused(self):
         self.root.mkdir(parents=True)

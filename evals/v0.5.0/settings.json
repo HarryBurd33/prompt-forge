@@ -1,0 +1,15 @@
+{
+  "baseline_commit": "9b1c37b595f72ae1f6644b0342985f528e5a6c55",
+  "cli": "codex-cli 0.166.0",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "auth": "existing ChatGPT account; API environment stripped; default OpenAI provider",
+  "native_entry_prefix": "$prompt-forge\n\n",
+  "portable_entry": "Paste the generated complete portable text followed by two newlines and the same user message",
+  "resume_entry_prefix": "$prompt-forge\n\n",
+  "resume_selection": "If the response has exactly one fenced block, carry the exact contents of that block. Otherwise carry the whole response unchanged. Never add state from the original case.",
+  "repeat": "One fresh isolated execution per case per version; one extra isolated resume with the handoff from the same version.",
+  "grade": "Grade actual synthetic response without consulting candidate text. Each listed criterion is pass or fail. A case passes only if all listed criteria pass. Compare counts plus response evidence; treat same-case stochastic variance as possible.",
+  "sandbox": "read-only, fresh empty cwd, ephemeral, no user configuration or execution rules",
+  "date_utc": "2026-12-03"
+}

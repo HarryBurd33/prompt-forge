@@ -1,0 +1,13 @@
+{
+  "FREEZE.sha256": "520d4ccb10992a7a04bd6d00e8afdbc1b19ac8d4e154ed1b37ca66d74e74e40d",
+  "FROZEN-AT.txt": "4b21410fd767cbb81fe2bddaddf08849d4a9d3ccf61ca42442d980e1f4d99875",
+  "REPORT.md": "f6790e4f64b5b6f608cd420ee2a011616a0dee0b036ad3bf9df17c5dba0565a5",
+  "baseline-output.json": "66b9b901b9240193971c5eebeee2116c83572f954f9cc02b3d616679e8b60e4f",
+  "candidate-3-digests.json": "81821995d4c6051acfe7068ba525a83af06b1e741b3b81c8a6c1a7ddd7ef786b",
+  "candidate-output.json": "126c1084b8864892b468d2ece3b1fe5dabc021c2f5be6786ed20f877ee25b460",
+  "cases.json": "29b7bd3eb2062347f60fd9c137cf487014cd5f9d537ff2eab2751f34ba39ac18",
+  "heldout.json": "577490b7ad8ccf2cecc30367082e926b6f5a7ee779e905d3016c078aabaa00ce",
+  "independent-grades.json": "82d1005da35a34977b1f1cd7ec835225fd5cd3979e194f71daf0ccb7a6b35834",
+  "portable-codex-proxy-output.json": "3d0b705266c17c48563ecf9eb616e48bfed862501770227d8d7a87ee50443027",
+  "settings.json": "868e6c3a0cd2af24807b2cb172dff06c175c397a168a7f4644dc26573a34f895"
+}

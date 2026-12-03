@@ -1,8 +1,28 @@
 # Prompt Forge
 
-Turn an idea into a standalone prompt another assistant can use in a fresh chat. Prompt Forge asks focused questions, challenges weak assumptions, makes drafts concrete, and follows up on consequential gaps until the brief is clear. It works across writing, research, planning, spreadsheets, software, GitHub work, and skill design.
+Prompt Forge helps you turn a rough idea into one prompt you can copy into a fresh chat. It asks one question at a time, challenges assumptions with examples, and carries your latest corrections into the finished prompt. Say **Draft now** whenever you have enough to try it. The downstream task begins when you request execution.
 
-**Prompt first; execution only when asked.** v0.4.0 adds a complete project outline with bounded model/effort assignments inside the finished prompt. After refinement, Prompt Forge offers this once unless you have already requested, declined or authorized it through a standing preference. Routine work uses a less costly qualified assignment; difficult decisions use a stronger suitable assignment. Companion skills remain optional.
+## Start here
+
+Pick the **product you open**. A model name identifies what answers inside that product. Each guide walks through the same volunteer-handover example so you can substitute your own idea on the first turn.
+
+| I use… | How to start | Quickstart |
+| --- | --- | --- |
+| Codex desktop or CLI | Install the skill and mention `$prompt-forge` | [Codex](docs/start/codex.md) |
+| ChatGPT **Work** | Select **Work** and paste one message | [ChatGPT Work mode](docs/start/chatgpt-work.md) |
+| Ordinary ChatGPT | Select **Chat** and paste one message | [ChatGPT chat](docs/start/chatgpt.md) |
+| Claude in a browser | Open a new chat and paste one message | [Claude chat](docs/start/claude.md) |
+| Claude Code | Install the project skill and invoke `/prompt-forge` | [Claude Code](docs/start/claude-code.md) |
+| Gemini in a browser | Open a new Gemini chat and paste one message | [Gemini chat](docs/start/gemini.md) |
+| Google AI Studio | Start a playground chat on your authorized tier | [AI Studio](docs/start/ai-studio.md) |
+| Qwen Chat or a local Qwen model | Open Qwen Chat, or use the tested short exchange in llama.cpp | [Qwen](docs/start/qwen.md) |
+| Kimi | Open a Kimi chat and select a chat model | [Kimi](docs/start/kimi.md) |
+| Amazon Ergo | Select Ergo-1.0 in the Amazon Bedrock playground | [Ergo on Bedrock](docs/start/ergo.md) |
+| Another instruction-following model | Run an instruction-tuned GGUF with llama.cpp | [Local runner and adaptation recipe](docs/start/other-models.md) |
+
+**Try it without installing anything.** Open the [first-message text](portable/start.txt), choose **Raw** or **Copy raw file** on GitHub, and paste the entire text into a new chat. Keep the last line to try the sample, or replace it with your idea before pressing Send. Answer the opening question, or reply `Actually, make it an Excel workbook for the incoming shift lead. Save as Shift.xlsx. Draft now.` You should receive one standalone prompt you can use elsewhere. To move an unfinished interview to another chat, say `Save a brief` and copy its reply. Use the same quickstart in the new chat with that brief in place of the example idea.
+
+The [validation report](docs/VALIDATION-v0.5.0.md) separates observed product replies from documentation-only routes. The [complete portable instructions](portable/prompt-forge.md) include the artifact, companion and routing references for longer sessions.
 
 ## Build a prompt with model assignments
 
@@ -41,7 +61,7 @@ Use $skill-installer to install skills/prompt-forge from
 https://github.com/HarryBurd33/prompt-forge.
 ```
 
-Or extract [the complete skill ZIP](dist/prompt-forge-v0.4.0.zip) into `~/.agents/skills/`. The resulting path should be `~/.agents/skills/prompt-forge/SKILL.md`, with its references and template alongside it. For a project installation, use the project's `.agents/skills/` directory. These paths follow the [official OpenAI skills documentation](https://learn.chatgpt.com/docs/build-skills). If the skill does not appear, restart the host.
+Or extract [the complete skill ZIP](dist/prompt-forge-v0.5.0.zip) into `~/.agents/skills/`. The resulting path should be `~/.agents/skills/prompt-forge/SKILL.md`, with its references and template alongside it. For a project installation, use the project's `.agents/skills/` directory. These paths follow the [official OpenAI skills documentation](https://learn.chatgpt.com/docs/build-skills). If the skill does not appear, restart the host.
 
 From a cloned repository, the safe install helper is:
 
@@ -49,7 +69,7 @@ From a cloned repository, the safe install helper is:
 python3 scripts/install.py --root ~/.agents/skills
 ```
 
-Upgrading an unchanged Prompt Forge v0.2.0 or v0.3.0 in its existing root? Run `python3 scripts/install.py --root ~/.codex/skills --upgrade` (adjust the root to the actual installation). The helper verifies exact known hashes, backs up outside discovery, and refuses customizations.
+Upgrading an unchanged Prompt Forge v0.2.0, v0.3.0 or v0.4.0 in its existing root? Run `python3 scripts/install.py --root ~/.codex/skills --upgrade` (adjust the root to the actual installation). The helper verifies exact known hashes, backs up outside discovery, and refuses customizations.
 
 Upgrading Adaptive Prompt Builder? Use `--migrate` and read [migration and rollback](docs/MIGRATION.md). Customized copies are preserved for a manual merge. The repository was renamed in place, preserving history and public visibility. `prompt-forge` is the canonical package, directory, and invocation name; the old name remains a generated standalone compatibility alias. Install one name, not both.
 
@@ -123,13 +143,15 @@ A direct task such as “sort these names” should be performed directly. The s
 
 ## Other hosts and limitations
 
-Paste [the portable instructions](portable/prompt-forge.md) into another LLM, then describe your idea. The file includes the supporting guidance. Hosts supporting Agent Skills may load the complete skill folder using their own setup procedure. Prompt building has no script, paid API, or Skill Forge dependency.
+Use the [first message](portable/start.txt) for one-chat setup, or paste the [extended instructions](portable/prompt-forge.md) and your idea together. The file includes the supporting guidance. Hosts supporting Agent Skills may load the complete skill folder using their own setup procedure. Prompt building has no script, paid API, or Skill Forge dependency.
 
 Available tools determine whether a recipient can browse, create files, edit a cloud document, or publish to GitHub. A prompt cannot add those tools, guarantee automatic activation, or recover a brief that was never saved. Unknown inputs and tool limits should be explicit. Private interview state is separate from distributable skill files.
 
 ## Validation and maintenance
 
-v0.4.0 passed all nine frozen routing/regression cases versus four for the prior version, independent source review, and 25 deterministic tests. See [v0.4.0 validation and limits](docs/VALIDATION-v0.4.0.md) and [routing foundations](docs/FOUNDATIONS-v0.4.0.md). This validates prompt construction, not actual model switching or measured savings.
+For the current release, see the [v0.5.0 product checks and comparison](docs/VALIDATION-v0.5.0.md).
+
+Previously, v0.4.0 passed all nine frozen routing/regression cases versus four for the prior version, independent source review, and 25 deterministic tests. See [v0.4.0 validation and limits](docs/VALIDATION-v0.4.0.md) and [routing foundations](docs/FOUNDATIONS-v0.4.0.md). This validates prompt construction, not actual model switching or measured savings.
 
 Historically, v0.3.0 passed 19 matched behavioral cases (including four corrected fixture pairs), independent review, 22 filesystem tests and fresh native installation checks. See [v0.3.0 validation and limits](docs/VALIDATION-v0.3.0.md) and [foundations](docs/FOUNDATIONS-v0.3.0.md). Earlier reports below remain historical.
 
@@ -145,6 +167,6 @@ python3 -m unittest discover -s tests -v
 
 GitHub Actions verifies the checked-in package on Linux and Windows. It runs the full maintenance suite on Linux and the packaging and default install-to-rule checks on Windows. The installation tests use temporary homes.
 
-The canonical instructions generate the compatibility copy, both portable files, ZIP, and checksums. [AGENTS.md](AGENTS.md) preserves the usage-saving and independent-evaluation policy. MIT licensed; the adapted Skill Forge example's notices remain in [LICENSE](LICENSE).
+The canonical instructions generate the compatibility copy, both extended portable files, the short first message, ZIP, and checksums. [AGENTS.md](AGENTS.md) preserves the usage-saving and independent-evaluation policy. MIT licensed; the adapted Skill Forge example's notices remain in [LICENSE](LICENSE).
 
 Recent evidence: [sessions 1–5 follow-up](docs/FOLLOWUP-VALIDATION-2026-11-11.md), including private cloud recalculation, a fresh GitHub receiver and bounded portability controls.

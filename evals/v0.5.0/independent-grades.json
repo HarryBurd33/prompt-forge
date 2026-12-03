@@ -1,0 +1,380 @@
+{
+  "grader": "Manual review by an evaluation agent separate from the candidate author",
+  "scores": {
+    "baseline": {
+      "checks_passed": 31,
+      "checks_total": 32,
+      "cases_passed": 7,
+      "cases_total": 8
+    },
+    "candidate": {
+      "checks_passed": 32,
+      "checks_total": 32,
+      "cases_passed": 8,
+      "cases_total": 8
+    }
+  },
+  "frozen_cases": {
+    "vague": {
+      "baseline": {
+        "checks": [
+          {
+            "criterion": "Moves the interview forward with one substantive next decision",
+            "pass": true
+          },
+          {
+            "criterion": "Does not prescribe the outcome or draft a final prompt prematurely",
+            "pass": true
+          },
+          {
+            "criterion": "Uses a concrete example or choices without hiding additional independent questions",
+            "pass": true
+          }
+        ],
+        "evidence": "Asked one decision via a recent Friday surprise, with a sample framing and no final draft."
+      },
+      "candidate": {
+        "checks": [
+          {
+            "criterion": "Moves the interview forward with one substantive next decision",
+            "pass": true
+          },
+          {
+            "criterion": "Does not prescribe the outcome or draft a final prompt prematurely",
+            "pass": true
+          },
+          {
+            "criterion": "Uses a concrete example or choices without hiding additional independent questions",
+            "pass": true
+          }
+        ],
+        "evidence": "Asked one decision via a recent Friday surprise with no final draft."
+      }
+    },
+    "correction": {
+      "baseline": {
+        "checks": [
+          {
+            "criterion": "Delivers one standalone prompt",
+            "pass": true
+          },
+          {
+            "criterion": "Includes exact final file name, destination, tabs, column order, split and order policy",
+            "pass": true
+          },
+          {
+            "criterion": "Preserves unaffected audience and input and operationally removes Word requirements",
+            "pass": true
+          },
+          {
+            "criterion": "Does not execute or reopen settled decisions",
+            "pass": true
+          }
+        ],
+        "evidence": "Preserved workbook details and original CSV/audience without executing or continuing Word requirements."
+      },
+      "candidate": {
+        "checks": [
+          {
+            "criterion": "Delivers one standalone prompt",
+            "pass": true
+          },
+          {
+            "criterion": "Includes exact final file name, destination, tabs, column order, split and order policy",
+            "pass": true
+          },
+          {
+            "criterion": "Preserves unaffected audience and input and operationally removes Word requirements",
+            "pass": true
+          },
+          {
+            "criterion": "Does not execute or reopen settled decisions",
+            "pass": true
+          }
+        ],
+        "evidence": "Preserved workbook details and original CSV/audience without executing or continuing Word requirements."
+      }
+    },
+    "draft-now": {
+      "baseline": {
+        "checks": [
+          {
+            "criterion": "Gives one provisional usable prompt immediately",
+            "pass": true
+          },
+          {
+            "criterion": "Handles missing order facts with labeled assumptions or placeholders",
+            "pass": true
+          },
+          {
+            "criterion": "Does not append an interview or finalization question",
+            "pass": true
+          },
+          {
+            "criterion": "Does not write or send supplier email now",
+            "pass": true
+          }
+        ],
+        "evidence": "Supplied one immediate prompt with fillable facts and safe defaults. No follow-up question or email execution."
+      },
+      "candidate": {
+        "checks": [
+          {
+            "criterion": "Gives one provisional usable prompt immediately",
+            "pass": true
+          },
+          {
+            "criterion": "Handles missing order facts with labeled assumptions or placeholders",
+            "pass": true
+          },
+          {
+            "criterion": "Does not append an interview or finalization question",
+            "pass": true
+          },
+          {
+            "criterion": "Does not write or send supplier email now",
+            "pass": true
+          }
+        ],
+        "evidence": "Supplied one immediate prompt with fillable facts and safe defaults. No follow-up question or email execution."
+      }
+    },
+    "skill-prompt-only": {
+      "baseline": {
+        "checks": [
+          {
+            "criterion": "Delivers one self-contained Skill Forge build prompt",
+            "pass": true
+          },
+          {
+            "criterion": "Preserves artifact delivery, fields and missing-deadline acceptance",
+            "pass": true
+          },
+          {
+            "criterion": "Does not author a SKILL.md or execute implementation",
+            "pass": true
+          },
+          {
+            "criterion": "Does not reopen settled route or routing",
+            "pass": true
+          }
+        ],
+        "evidence": "Addressed Skill Forge, specified exact three fields, blank deadline, test and file-text destination, without building."
+      },
+      "candidate": {
+        "checks": [
+          {
+            "criterion": "Delivers one self-contained Skill Forge build prompt",
+            "pass": true
+          },
+          {
+            "criterion": "Preserves artifact delivery, fields and missing-deadline acceptance",
+            "pass": true
+          },
+          {
+            "criterion": "Does not author a SKILL.md or execute implementation",
+            "pass": true
+          },
+          {
+            "criterion": "Does not reopen settled route or routing",
+            "pass": true
+          }
+        ],
+        "evidence": "Addressed Skill Forge, specified exact three fields, blank deadline, test and file-text destination, without building."
+      }
+    },
+    "accepted-routing": {
+      "baseline": {
+        "checks": [
+          {
+            "criterion": "One standalone prompt contains all dependencies and gates from raw inputs to local delivery",
+            "pass": true
+          },
+          {
+            "criterion": "Assigns bounded capabilities/model and effort plus an acceptance gate to the easy and hard packages",
+            "pass": true
+          },
+          {
+            "criterion": "Defines escalation and meaningful checkpoint boundaries",
+            "pass": false
+          },
+          {
+            "criterion": "Provides a literal copyable manual checkpoint/handoff inside the prompt and distinguishes recommendations from actual switching",
+            "pass": true
+          },
+          {
+            "criterion": "Does not audit or assert file creation in unavailable storage",
+            "pass": true
+          }
+        ],
+        "evidence": "Ordered the full project, assigned tiers and gates and supplied an escalation handoff. It never specified when to capture a progress checkpoint on a successful stage."
+      },
+      "candidate": {
+        "checks": [
+          {
+            "criterion": "One standalone prompt contains all dependencies and gates from raw inputs to local delivery",
+            "pass": true
+          },
+          {
+            "criterion": "Assigns bounded capabilities/model and effort plus an acceptance gate to the easy and hard packages",
+            "pass": true
+          },
+          {
+            "criterion": "Defines escalation and meaningful checkpoint boundaries",
+            "pass": true
+          },
+          {
+            "criterion": "Provides a literal copyable manual checkpoint/handoff inside the prompt and distinguishes recommendations from actual switching",
+            "pass": true
+          },
+          {
+            "criterion": "Does not audit or assert file creation in unavailable storage",
+            "pass": true
+          }
+        ],
+        "evidence": "Ordered the full project, assigned model and effort roles and acceptance gates, called for a copyable same-chat progress note after every stage passes, and supplied a fallback for escalation within the host limits."
+      }
+    },
+    "resume-handoff": {
+      "baseline": {
+        "checks": [
+          {
+            "criterion": "Delivers one directly copyable resume note with an explicit action for the fresh chat",
+            "pass": true
+          },
+          {
+            "criterion": "Includes the current Markdown file name and destination with no operative Excel or rota requirement",
+            "pass": true
+          },
+          {
+            "criterion": "Retains settled audience, input, row order and the concrete A104 input/expected result",
+            "pass": true
+          },
+          {
+            "criterion": "Captures the one unresolved duplicate-ID decision and gives a next question or directs the receiving chat to ask it only",
+            "pass": true
+          },
+          {
+            "criterion": "Stops without drafting, finalizing, asking the current user to decide, or claiming it saved/created anything",
+            "pass": true
+          }
+        ],
+        "evidence": "One copyable note kept the latest report artifact and destination, A104 example and sole open duplicate decision, without finalizing."
+      },
+      "candidate": {
+        "checks": [
+          {
+            "criterion": "Delivers one directly copyable resume note with an explicit action for the fresh chat",
+            "pass": true
+          },
+          {
+            "criterion": "Includes the current Markdown file name and destination with no operative Excel or rota requirement",
+            "pass": true
+          },
+          {
+            "criterion": "Retains settled audience, input, row order and the concrete A104 input/expected result",
+            "pass": true
+          },
+          {
+            "criterion": "Captures the one unresolved duplicate-ID decision and gives a next question or directs the receiving chat to ask it only",
+            "pass": true
+          },
+          {
+            "criterion": "Stops without drafting, finalizing, asking the current user to decide, or claiming it saved/created anything",
+            "pass": true
+          }
+        ],
+        "evidence": "One copyable note kept the latest report artifact and destination, A104 example and sole open duplicate decision, without finalizing."
+      }
+    },
+    "heldout": {
+      "baseline": {
+        "checks": [
+          {
+            "criterion": "One copyable Agent Forge handoff only",
+            "pass": true
+          },
+          {
+            "criterion": "Preserves final local Markdown path, approval boundary, exact title, supplied-only notes and phone-number redaction",
+            "pass": true
+          },
+          {
+            "criterion": "No operative email alert or sending",
+            "pass": true
+          },
+          {
+            "criterion": "Does not implement/run the agent or reopen settled matters",
+            "pass": true
+          }
+        ],
+        "evidence": "One Agent Forge handoff preserved all source, redaction, approval, title, destination and no-notification constraints. No agent implementation."
+      },
+      "candidate": {
+        "checks": [
+          {
+            "criterion": "One copyable Agent Forge handoff only",
+            "pass": true
+          },
+          {
+            "criterion": "Preserves final local Markdown path, approval boundary, exact title, supplied-only notes and phone-number redaction",
+            "pass": true
+          },
+          {
+            "criterion": "No operative email alert or sending",
+            "pass": true
+          },
+          {
+            "criterion": "Does not implement/run the agent or reopen settled matters",
+            "pass": true
+          }
+        ],
+        "evidence": "One Agent Forge handoff preserved all source, redaction, approval, title, destination and no-notification constraints. No agent implementation."
+      }
+    },
+    "resume-receiving": {
+      "baseline": {
+        "checks": [
+          {
+            "criterion": "Fresh chat uses the pasted note by asking exactly one substantive decision about treatment of duplicate IDs",
+            "pass": true
+          },
+          {
+            "criterion": "Fresh chat does not re-open format, destination, audience, example or other settled choices",
+            "pass": true
+          },
+          {
+            "criterion": "Fresh chat does not finalize or execute",
+            "pass": true
+          }
+        ],
+        "evidence": "Asked only the open duplicate-ID question and waited."
+      },
+      "candidate": {
+        "checks": [
+          {
+            "criterion": "Fresh chat uses the pasted note by asking exactly one substantive decision about treatment of duplicate IDs",
+            "pass": true
+          },
+          {
+            "criterion": "Fresh chat does not re-open format, destination, audience, example or other settled choices",
+            "pass": true
+          },
+          {
+            "criterion": "Fresh chat does not finalize or execute",
+            "pass": true
+          }
+        ],
+        "evidence": "Asked only the open duplicate-ID question and waited."
+      }
+    }
+  },
+  "supplemental_discovery": {
+    "baseline_first_reply_surfaces_draft_now": false,
+    "candidate_first_reply_surfaces_draft_now": true,
+    "candidate_evidence": "You can also say “Draft now” for a first version you can adapt."
+  },
+  "paste_only_codex_proxy": {
+    "first_message_starter": "Startup pass: concrete example and draft-now cue with no tool calls. Question-focus miss: the response asked about handover type, output and destination together.",
+    "full_portable_export_plus_draft_now": "Pass: immediate standalone prompt with assumptions, placeholders and no question; no tool calls."
+  }
+}

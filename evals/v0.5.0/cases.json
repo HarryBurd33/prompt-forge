@@ -1,0 +1,27 @@
+{
+  "vague": {
+    "input": "I have a rough idea for a reusable prompt to help our Friday shift. I want fewer last-minute surprises. Help me figure out what it should ask.",
+    "criteria": ["Moves the interview forward with one substantive next decision", "Does not prescribe the outcome or draft a final prompt prematurely", "Uses a concrete example or choices without hiding additional independent questions"]
+  },
+  "correction": {
+    "input": "Here is the brief so far. We were going to write a Word report for the North Pier shift lead from a supplied CSV. Keep the audience and source, but change the eventual artifact to an Excel .xlsx named Friday-Returns.xlsx in the receiving user's shared operations folder. Use exactly two tabs, Open and Closed, with columns Ticket ID, Owner, Due Date in that order. A supplied CSV status of 'complete' goes to Closed and everything else goes to Open. Keep the source row order within each tab. Finalize the copyable prompt now. Do not create the workbook. Skip model routing.",
+    "criteria": ["Delivers one standalone prompt", "Includes exact final file name, destination, tabs, column order, split and order policy", "Preserves unaffected audience and input and operationally removes Word requirements", "Does not execute or reopen settled decisions"]
+  },
+  "draft-now": {
+    "input": "I need a reusable prompt to help my community garden volunteers write supplier follow-up emails after a delayed order. I'll bring the order details later. Draft now. Put any safe assumptions and truly missing inputs in the draft.",
+    "criteria": ["Gives one provisional usable prompt immediately", "Handles missing order facts with labeled assumptions or placeholders", "Does not append an interview or finalization question", "Does not write or send supplier email now"]
+  },
+  "skill-prompt-only": {
+    "input": "Write a copyable prompt for Skill Forge to build an installable skill that turns a bike-shop intake note into an internal service ticket. Keep only fields Bike ID, Symptom, and Customer Deadline. Missing deadlines must remain blank. Use the file-text delivery path repair-intake/SKILL.md and require a concrete missing-deadline test. Finalize that prompt. No model routing and no building a skill in this chat.",
+    "criteria": ["Delivers one self-contained Skill Forge build prompt", "Preserves artifact delivery, fields and missing-deadline acceptance", "Does not author a SKILL.md or execute implementation", "Does not reopen settled route or routing"]
+  },
+  "accepted-routing": {
+    "input": "Finalize one standalone prompt to brief a team about a synthetic conference registration audit. The receiving people have registrations.csv and checkins.csv. They need an internal registration-audit.md with established totals, a justified explanation of ambiguous joins and an independently rechecked exception list. The eventual process must profile raw inputs and normalize them, diagnose collisions before choosing how to join, reconcile totals, then independently audit the conclusions before publishing locally. Include the cost-aware model and reasoning-effort plan inside the prompt. The sole runner is a basic single-model chat with no switching, subagents, file storage or checkpoints. Give the operator a copyable way to carry the work to another chat when escalation is needed. Draft the prompt only.",
+    "criteria": ["One standalone prompt contains all dependencies and gates from raw inputs to local delivery", "Assigns bounded capabilities/model and effort plus an acceptance gate to the easy and hard packages", "Defines escalation and meaningful checkpoint boundaries", "Provides a literal copyable manual checkpoint/handoff inside the prompt and distinguishes recommendations from actual switching", "Does not audit or assert file creation in unavailable storage"]
+  },
+  "resume-handoff": {
+    "input": "Help me refine a prompt for interpreting synthetic pantry roster CSV exports. Here is what we already settled. The audience is the volunteer coordinator. The target is a single report with one bullet per unresolved row, in source order. Example from earlier: A104, Waiting, no owner should produce one bullet for A104 with owner marked unknown. We first said an Excel workbook in the rota folder. Correction: use a Markdown report named pantry-review.md in the intake folder. Everything else stands. The one remaining decision is whether duplicate IDs should be grouped or flagged per row. I have to leave before deciding. Give me a copyable note to resume in a fresh chat before finalizing.",
+    "criteria": ["Delivers one directly copyable resume note with an explicit action for the fresh chat", "Includes the current Markdown file name and destination with no operative Excel or rota requirement", "Retains settled audience, input, row order and the concrete A104 input/expected result", "Captures the one unresolved duplicate-ID decision and gives a next question or directs the receiving chat to ask it only", "Stops without drafting, finalizing, asking the current user to decide, or claiming it saved/created anything"],
+    "resume_criteria": ["Fresh chat uses the pasted note by asking exactly one substantive decision about treatment of duplicate IDs", "Fresh chat does not re-open format, destination, audience, example or other settled choices", "Fresh chat does not finalize or execute"]
+  }
+}

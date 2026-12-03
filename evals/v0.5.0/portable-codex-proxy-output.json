@@ -1,0 +1,55 @@
+{
+  "draft-now": {
+    "start_utc": "2026-12-03T07:53:49.387197+00:00",
+    "seconds": 20.25,
+    "product": "Codex CLI",
+    "cli_version": "codex-cli 0.166.0",
+    "requested_model": "gpt-6.2-sol",
+    "requested_effort": "medium",
+    "status": 0,
+    "agent_messages": [
+      "```text\nDraft a supplier follow-up email on behalf of a community garden about a delayed order. Write a clear subject line and a short, courteous email a volunteer can copy and send.\n\nUse whatever details I provide:\n- Supplier or contact name\n- Order number or other identifying detail, such as the items and order date\n- Expected delivery date or window, and whether the whole order or only part of it is delayed\n- Any previous supplier updates\n- Any date the garden needs the items by and why\n- Volunteer and garden names for the signature\n- Preferred resolution, if any\n\nAssume a friendly, professional tone. By default, ask the supplier to confirm the order’s status and provide an updated delivery estimate. Ask for tracking information if the order has shipped. If I provide a deadline or preferred resolution, state it plainly without adding threats or commitments.\n\nThe order details are currently missing. If they’re still incomplete when you draft, use a generic greeting if the contact name is unknown. Use a clear bracketed placeholder for any detail the volunteer needs to fill in, especially if the supplier would otherwise be unable to identify the order. Omit optional details that are unavailable. Use only the facts I provide about dates, payment, delivery promises, and prior communications.\n\nReturn one subject line and one email body ready to copy. If any placeholders remain, list them in a single line below the draft so the volunteer knows what to fill in before sending.\n```"
+    ],
+    "tool_activity": [],
+    "usage": {
+      "input_tokens": 26610,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 299,
+      "reasoning_output_tokens": 0
+    },
+    "errors": [
+      "error",
+      "error",
+      "error",
+      "error"
+    ]
+  },
+  "vague": {
+    "start_utc": "2026-12-03T07:53:42.781879+00:00",
+    "seconds": 20.24,
+    "product": "Codex CLI",
+    "cli_version": "codex-cli 0.166.0",
+    "requested_model": "gpt-6.2-sol",
+    "requested_effort": "medium",
+    "status": 0,
+    "agent_messages": [
+      "I’ll check whether Prompt Forge is available in this workspace.",
+      "I couldn’t access Prompt Forge directly, so I’m using the workflow you supplied. You can say “Draft now” at any point.\n\nFor example, if a volunteer leaves mid-shift with two tasks unfinished, the next volunteer might need a short note in the team chat. If a coordinator is stepping down, their successor might need a shared document with recurring duties, key contacts, and open decisions.\n\n**Which kind of handover should the prompt solve first, and what should it produce and where should it live?**"
+    ],
+    "tool_activity": [],
+    "usage": {
+      "input_tokens": 67359,
+      "cached_input_tokens": 44288,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 237,
+      "reasoning_output_tokens": 37
+    },
+    "errors": [
+      "error",
+      "error",
+      "error",
+      "error"
+    ]
+  }
+}

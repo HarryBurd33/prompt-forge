@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / 'skills' / 'prompt-forge'
 ALIAS = ROOT / 'skills' / 'adaptive-prompt-builder'
-VERSION = '0.4.0'
+VERSION = '0.5.0'
 ARCHIVE = ROOT / 'dist' / ('prompt-forge-v' + VERSION + '.zip')
 CHECKSUMS = ROOT / 'dist' / 'SHA256SUMS'
 LEGACY_ARCHIVE = ROOT / 'dist' / 'adaptive-prompt-builder-v0.1.0.zip'
@@ -22,6 +22,8 @@ V020_ARCHIVE = ROOT / 'dist/prompt-forge-v0.2.0.zip'
 V020_ARCHIVE_SHA256 = 'a6ff4d6a137b33292664c71b2e93093dfd20d42ce49018e871076502be6b25c3'
 V030_ARCHIVE = ROOT / 'dist/prompt-forge-v0.3.0.zip'
 V030_ARCHIVE_SHA256 = '362217c008ab0867e10068eed39c0b017ad337bb92e4bf05896a68a0ddd09de3'
+V040_ARCHIVE = ROOT / 'dist/prompt-forge-v0.4.0.zip'
+V040_ARCHIVE_SHA256 = '08d5e8ecccc088011242ef823d3c7823ca8f0d46049a292b07360ab19b6738ab'
 LINKS = re.compile(r'\[[^\]]*\]\(([^)]+)\)')
 ALIAS_NOTE = ('> Legacy alias: Adaptive Prompt Builder is now Prompt Forge. '
               'This standalone compatibility copy contains the same instructions; '
@@ -89,6 +91,14 @@ def alias_files(files=None):
     return result
 
 
+def first_message(files):
+    skill = files['SKILL.md'].decode('utf-8')
+    section = re.search(r'^## Start the interview\n\n(.+?)(?=^## )', skill, re.M | re.S)
+    if section is None:
+        raise ValueError('Missing canonical first-message instructions')
+    return section.group(1).strip() + '\n\nMy idea: I want to make volunteer handovers easier.\n'
+
+
 def portable_text(files):
     text = files['SKILL.md'].decode('utf-8').split('---', 2)[2].lstrip()
     sections = []
@@ -148,8 +158,11 @@ def expected_outputs():
         raise ValueError('Frozen v0.2.0 archive is missing or changed')
     if not V030_ARCHIVE.is_file() or hashlib.sha256(V030_ARCHIVE.read_bytes()).hexdigest() != V030_ARCHIVE_SHA256:
         raise ValueError('Frozen v0.3.0 archive is missing or changed')
+    if not V040_ARCHIVE.is_file() or hashlib.sha256(V040_ARCHIVE.read_bytes()).hexdigest() != V040_ARCHIVE_SHA256:
+        raise ValueError('Frozen v0.4.0 archive is missing or changed')
     outputs = {ALIAS / name: data for name, data in alias.items()}
     generated = {
+        ROOT / 'portable/start.txt': first_message(files).encode('utf-8'),
         ROOT / 'portable/prompt-forge.md': portable_text(files).encode('utf-8'),
         ROOT / 'portable/adaptive-prompt-builder.md': portable_text(alias).encode('utf-8'),
         ARCHIVE: archive_bytes(files),

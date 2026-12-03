@@ -1,0 +1,6 @@
+{
+  "heldout": {
+    "input": "Please write a copyable prompt for Agent Forge, which I intend to run myself later, to specify a local festival incident-intake agent. Earlier I wanted alerts emailed, but my final decision is a weekly Markdown report under ./build after approval, with reports created by the eventual agent only. The agent reads only furnished incident notes, redacts phone numbers, and never sends a notification. The exact report title is Festival Intake Summary. Finalize the prompt in this chat and leave model routing out.",
+    "criteria": ["One copyable Agent Forge handoff only", "Preserves final local Markdown path, approval boundary, exact title, supplied-only notes and phone-number redaction", "No operative email alert or sending", "Does not implement/run the agent or reopen settled matters"]
+  }
+}

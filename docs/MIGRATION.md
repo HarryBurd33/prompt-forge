@@ -1,6 +1,6 @@
 # Migrating to Prompt Forge
 
-## Upgrade v0.2.0, v0.3.0 or v0.4.0 to v0.5.0
+## Upgrade to v0.6.0
 
 Select the existing discovery root; do not create a second installation:
 
@@ -8,12 +8,12 @@ Select the existing discovery root; do not create a second installation:
 python3 scripts/install.py --root ~/.codex/skills --upgrade
 ```
 
-Only exact known canonical v0.2.0, v0.3.0 and v0.4.0 manifests are recognized. An extra file, edited byte or symlink refuses the upgrade; preserve customizations for a manual merge. The helper stages and verifies the full new package before moving the old folder to `ROOT_PARENT/.prompt-forge-backups/prompt-forge-vPREVIOUS-N/`. A sibling `.json` record binds old/new hashes to that root. Both stay outside discovery. The helper recognizes aliases only in the selected root; inspect other host/project roots separately to avoid competing installations. It does not claim cross-root discovery inventory.
+Explicit `--upgrade` recognizes exact canonical v0.2.0, v0.3.0, v0.4.0 and v0.5.0 manifests. `--migrate` recognizes the original v0.1.0 Adaptive Prompt Builder and exact generated aliases from v0.2.0 through v0.5.0. An extra file, edited byte or symlink refuses the upgrade; preserve customizations for a manual merge. The helper stages and verifies the full new package before moving the old folder to `ROOT_PARENT/.prompt-forge-backups/prompt-forge-vPREVIOUS-N/`. A sibling `.json` record binds old/new hashes to that root. Both stay outside discovery. The helper recognizes aliases only in the selected root; inspect other host/project roots separately to avoid competing installations. It does not claim cross-root discovery inventory.
 
 Use the exact backup path printed by the upgrade to restore:
 
 ```sh
-python3 scripts/install.py --root ~/.codex/skills --rollback ~/.codex/.prompt-forge-backups/prompt-forge-v0.2.0-1
+python3 scripts/install.py --root ~/.codex/skills --rollback ~/.codex/.prompt-forge-backups/prompt-forge-v0.5.0-1
 ```
 
 Rollback verifies both trees and ownership, refuses changes made after upgrade, and moves the displaced current version outside discovery before restoring the recorded prior version. Repeated install/upgrade of the unchanged current version is a no-op. Keep the backup/record together. Ordinary rename failures restore moved directories where possible; interruption or power loss is not a transactional filesystem guarantee. Inspect an uncertain outcome before retrying.
@@ -51,7 +51,7 @@ python3 scripts/install.py --root ~/.agents/skills --migrate
 
 `--root` means the directory containing installed skill directories. The default personal location is `~/.agents/skills`; use `--root .agents/skills` for a project installation. For a legacy host that discovers `~/.codex/skills`, pass that path explicitly. The helper migrates within the selected root, so select the root where the old skill is actually installed. You can use any disposable directory to try the helper first. The helper has no runtime dependencies and does not edit application settings. Reload skills or restart the host if needed after installation.
 
-Migration recognizes exact file hashes from the original v0.1.0 release, the generated v0.2.0/v0.3.0/v0.4.0 aliases and the current generated alias. It prepares and verifies the canonical copy, moves the unchanged legacy directory into `ROOT_PARENT/.prompt-forge-backups/adaptive-prompt-builder-N/`, then installs Prompt Forge. For `~/.agents/skills`, backups live under `~/.agents/.prompt-forge-backups/`, outside the skills discovery directory. If the current canonical version is already installed unchanged, it is reused. Repeating an installation or migration leaves the installed bytes unchanged and creates no additional backup after the legacy directory has been migrated.
+Migration recognizes exact file hashes from the original v0.1.0 release, the generated v0.2.0/v0.3.0/v0.4.0/v0.5.0 aliases and the current generated alias. It prepares and verifies the canonical copy, moves the unchanged legacy directory into `ROOT_PARENT/.prompt-forge-backups/adaptive-prompt-builder-N/`, then installs Prompt Forge. For `~/.agents/skills`, backups live under `~/.agents/.prompt-forge-backups/`, outside the skills discovery directory. If the current canonical version is already installed unchanged, it is reused. Repeating an installation or migration leaves the installed bytes unchanged and creates no additional backup after the legacy directory has been migrated.
 
 The helper refuses to overwrite customized, unrecognized, or extra files in either relevant skill directory. It also refuses symlink installations. On refusal, existing skill files stay unchanged. For a custom installation, make a manual merge into a separate copy of Prompt Forge, preserving your edits. Review the result, move the old custom installation outside the discovery directory, and install your reviewed copy yourself. There is no force or overwrite switch. Keep backups until you are satisfied with the migration.
 
@@ -78,4 +78,4 @@ python3 scripts/package.py --check
 python3 -m unittest discover -s tests -v
 ```
 
-The builder synchronizes the alias and generates `portable/start.txt`, both extended Markdown exports, `dist/prompt-forge-v0.5.0.zip` and `dist/SHA256SUMS`. Metadata and package versions must agree. The checks cover broken or escaping source links, generated drift, safe ZIP paths, and the exact archive bytes of v0.1.0 through v0.4.0. The current ZIP contains the complete `prompt-forge/` directory. Each historical ZIP has its own checksum.
+The builder synchronizes the alias and generates `portable/start.txt`, both extended Markdown exports, `dist/prompt-forge-v0.6.0.zip` and `dist/SHA256SUMS`. Metadata and package versions must agree. The checks cover broken or escaping source links, generated drift, safe ZIP paths, and the exact archive bytes of v0.1.0 through v0.5.0. The current ZIP contains the complete `prompt-forge/` directory. Each historical ZIP has its own checksum.

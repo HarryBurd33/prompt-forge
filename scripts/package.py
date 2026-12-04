@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / 'skills' / 'prompt-forge'
 ALIAS = ROOT / 'skills' / 'adaptive-prompt-builder'
-VERSION = '0.5.0'
+VERSION = '0.6.0'
 ARCHIVE = ROOT / 'dist' / ('prompt-forge-v' + VERSION + '.zip')
 CHECKSUMS = ROOT / 'dist' / 'SHA256SUMS'
 LEGACY_ARCHIVE = ROOT / 'dist' / 'adaptive-prompt-builder-v0.1.0.zip'
@@ -24,6 +24,8 @@ V030_ARCHIVE = ROOT / 'dist/prompt-forge-v0.3.0.zip'
 V030_ARCHIVE_SHA256 = '362217c008ab0867e10068eed39c0b017ad337bb92e4bf05896a68a0ddd09de3'
 V040_ARCHIVE = ROOT / 'dist/prompt-forge-v0.4.0.zip'
 V040_ARCHIVE_SHA256 = '08d5e8ecccc088011242ef823d3c7823ca8f0d46049a292b07360ab19b6738ab'
+V050_ARCHIVE = ROOT / 'dist/prompt-forge-v0.5.0.zip'
+V050_ARCHIVE_SHA256 = 'bff65088b39e9af688e2771107a323b38a4bb928b4ff917c2dda2b3ca9cd382f'
 LINKS = re.compile(r'\[[^\]]*\]\(([^)]+)\)')
 ALIAS_NOTE = ('> Legacy alias: Adaptive Prompt Builder is now Prompt Forge. '
               'This standalone compatibility copy contains the same instructions; '
@@ -160,6 +162,8 @@ def expected_outputs():
         raise ValueError('Frozen v0.3.0 archive is missing or changed')
     if not V040_ARCHIVE.is_file() or hashlib.sha256(V040_ARCHIVE.read_bytes()).hexdigest() != V040_ARCHIVE_SHA256:
         raise ValueError('Frozen v0.4.0 archive is missing or changed')
+    if not V050_ARCHIVE.is_file() or hashlib.sha256(V050_ARCHIVE.read_bytes()).hexdigest() != V050_ARCHIVE_SHA256:
+        raise ValueError('Frozen v0.5.0 archive is missing or changed')
     outputs = {ALIAS / name: data for name, data in alias.items()}
     generated = {
         ROOT / 'portable/start.txt': first_message(files).encode('utf-8'),

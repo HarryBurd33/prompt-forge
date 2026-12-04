@@ -1,6 +1,6 @@
 # Prompt Forge
 
-Prompt Forge helps you turn a rough idea into one prompt you can copy into a fresh chat. It asks one question at a time, challenges assumptions with examples, and carries your latest corrections into the finished prompt. Say **Draft now** whenever you have enough to try it. The downstream task begins when you request execution.
+Prompt Forge helps you turn a rough idea into one prompt you can copy into a fresh chat. When you propose a solution, it weighs the strongest credible objection, compares a simpler option, and tells you what evidence would change its recommendation. It asks one consequential question at a time and carries your decision into the finished prompt. Say **Draft now** whenever you have enough to try it. The downstream task begins when you request execution.
 
 ## Start here
 
@@ -22,7 +22,15 @@ Pick the **product you open**. A model name identifies what answers inside that 
 
 **Try it without installing anything.** Open the [first-message text](portable/start.txt), choose **Raw** or **Copy raw file** on GitHub, and paste the entire text into a new chat. Keep the last line to try the sample, or replace it with your idea before pressing Send. Answer the opening question, or reply `Actually, make it an Excel workbook for the incoming shift lead. Save as Shift.xlsx. Draft now.` You should receive one standalone prompt you can use elsewhere. To move an unfinished interview to another chat, say `Save a brief` and copy its reply. Use the same quickstart in the new chat with that brief in place of the example idea.
 
-The [validation report](docs/VALIDATION-v0.5.0.md) separates observed product replies from documentation-only routes. The [complete portable instructions](portable/prompt-forge.md) include the artifact, companion and routing references for longer sessions.
+The [v0.5.0 validation report](docs/VALIDATION-v0.5.0.md) records which products returned live replies in that release. The [complete portable instructions](portable/prompt-forge.md) include the artifact, companion and routing references for longer sessions.
+
+## Find out whether an idea is worth pursuing
+
+> Use $prompt-forge. I want to build a neighborhood tool-sharing app because people keep buying tools they only need once.
+
+During ordinary refinement, Prompt Forge should take the idea seriously enough to disagree. A directory could help neighbors find a drill. But if neighbors already know who owns one and hesitate because they worry about damage, better search leaves the real problem in place. A lending shelf with a simple replacement agreement could test that explanation before anyone builds an app. If borrowers are comfortable with the arrangement and still struggle to locate available tools, the case for a directory gets stronger.
+
+Bring evidence, correct the objection, accept the tradeoff, or set the idea aside. If you keep going, the final prompt should reflect your choice. Say **Draft now** to carry a remaining uncertainty into the prompt as an assumption or a check. **Expert challenge** gives a promising or disputed idea a deeper review.
 
 ## Build a prompt with model assignments
 
@@ -61,7 +69,7 @@ Use $skill-installer to install skills/prompt-forge from
 https://github.com/HarryBurd33/prompt-forge.
 ```
 
-Or extract [the complete skill ZIP](dist/prompt-forge-v0.5.0.zip) into `~/.agents/skills/`. The resulting path should be `~/.agents/skills/prompt-forge/SKILL.md`, with its references and template alongside it. For a project installation, use the project's `.agents/skills/` directory. These paths follow the [official OpenAI skills documentation](https://learn.chatgpt.com/docs/build-skills). If the skill does not appear, restart the host.
+Or extract [the complete skill ZIP](dist/prompt-forge-v0.6.0.zip) into `~/.agents/skills/`. The resulting path should be `~/.agents/skills/prompt-forge/SKILL.md`, with its references and template alongside it. For a project installation, use the project's `.agents/skills/` directory. These paths follow the [official OpenAI skills documentation](https://learn.chatgpt.com/docs/build-skills). If the skill does not appear, restart the host.
 
 From a cloned repository, the safe install helper is:
 
@@ -69,7 +77,7 @@ From a cloned repository, the safe install helper is:
 python3 scripts/install.py --root ~/.agents/skills
 ```
 
-Upgrading an unchanged Prompt Forge v0.2.0, v0.3.0 or v0.4.0 in its existing root? Run `python3 scripts/install.py --root ~/.codex/skills --upgrade` (adjust the root to the actual installation). The helper verifies exact known hashes, backs up outside discovery, and refuses customizations.
+Upgrading an unchanged Prompt Forge v0.2.0, v0.3.0, v0.4.0 or v0.5.0 in its existing root? Run `python3 scripts/install.py --root ~/.codex/skills --upgrade` (adjust the root to the actual installation). The helper verifies exact known hashes, backs up outside discovery, and refuses customizations.
 
 Upgrading Adaptive Prompt Builder? Use `--migrate` and read [migration and rollback](docs/MIGRATION.md). Customized copies are preserved for a manual merge. The repository was renamed in place, preserving history and public visibility. `prompt-forge` is the canonical package, directory, and invocation name; the old name remains a generated standalone compatibility alias. Install one name, not both.
 
@@ -149,7 +157,7 @@ Available tools determine whether a recipient can browse, create files, edit a c
 
 ## Validation and maintenance
 
-For the current release, see the [v0.5.0 product checks and comparison](docs/VALIDATION-v0.5.0.md).
+For v0.6.0, see the [matched Codex comparison](evals/v0.6.0/REPORT.md). Earlier live product results and the outstanding platform checks are recorded in the [v0.5.0 validation report](docs/VALIDATION-v0.5.0.md).
 
 Previously, v0.4.0 passed all nine frozen routing/regression cases versus four for the prior version, independent source review, and 25 deterministic tests. See [v0.4.0 validation and limits](docs/VALIDATION-v0.4.0.md) and [routing foundations](docs/FOUNDATIONS-v0.4.0.md). This validates prompt construction, not actual model switching or measured savings.
 

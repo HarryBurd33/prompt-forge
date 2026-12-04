@@ -41,7 +41,23 @@ CANONICAL_V040 = {'LICENSE': '8e51a3d1476cb7497704932e1511fc78c46c12ee900a121907
  'resources/recommendation-rule.md': 'e4b3c1256b7c367b378d9bb2049e435c9e7189c84081947779ce78501e5092d7',
  'templates/brief.md': 'db87f0d96d928232c309c566f0e2ae94def058e2078331b840bbd1f2720925aa'}
 ALIAS_V040 = {**CANONICAL_V040, 'SKILL.md': 'ac88478bf512ac5a4ef70c9b61be598b5ed9850d5ae2f9b593947a6d31d232f9'}
-RECOGNIZED_CANONICAL = {'0.2.0': CANONICAL_V020, '0.3.0': CANONICAL_V030, '0.4.0': CANONICAL_V040}
+# Frozen v0.5.0 manifests, captured from the immutable v0.5.0 release archive.
+CANONICAL_V050 = {
+    'LICENSE': '8e51a3d1476cb7497704932e1511fc78c46c12ee900a121907ec178321cf7d28',
+    'SKILL.md': '8f7527ced4ad8c3a6e6fc05246b5b8d0915f7188a4cb2b1ba7e8a7048a57c6cf',
+    'references/artifact-contracts.md': '49bc2b8a352d75cb4cf4216d7d661b469bb8caf234142b7ee16304b66c311b76',
+    'references/routing-and-companions.md': 'd98296786debf019b3d3b332162ecacdd124db0d705f14fe4c8bf494914dea4b',
+    'references/skill-forge-handoff.md': 'c469e090eb65c9ec9cd7507aba6b75deb27ca58d5682f70f035995e7d99d0a15',
+    'resources/recommendation-rule.md': 'e4b3c1256b7c367b378d9bb2049e435c9e7189c84081947779ce78501e5092d7',
+    'templates/brief.md': 'db87f0d96d928232c309c566f0e2ae94def058e2078331b840bbd1f2720925aa',
+}
+ALIAS_V050 = {**CANONICAL_V050, 'SKILL.md': 'c80f733cebd4143ff3dc17ea2198d8ca7bbf44e0e50f786e18e84a61a0d95419'}
+RECOGNIZED_CANONICAL = {
+    '0.2.0': CANONICAL_V020,
+    '0.3.0': CANONICAL_V030,
+    '0.4.0': CANONICAL_V040,
+    '0.5.0': CANONICAL_V050,
+}
 
 
 def recognized_version(hashes):
@@ -95,7 +111,8 @@ def install(root, migrate=False, upgrade=False):
         if not upgrade:
             raise ValueError('Recognized v' + previous_version + ' installation: rerun with --upgrade for a verified backup and upgrade')
     if legacy_present:
-        if installed_hashes(legacy) not in (LEGACY_V010, ALIAS_V020, ALIAS_V030, ALIAS_V040, alias_hashes):
+        if installed_hashes(legacy) not in (LEGACY_V010, ALIAS_V020, ALIAS_V030, ALIAS_V040,
+                                            ALIAS_V050, alias_hashes):
             refuse(legacy)
         if not migrate:
             raise ValueError('A recognized legacy installation exists. Run again with --migrate '
@@ -195,7 +212,8 @@ def main():
                         help='Skills discovery directory (default: ~/.agents/skills)')
     parser.add_argument('--migrate', action='store_true',
                         help='Back up a recognized unchanged legacy installation outside discovery')
-    parser.add_argument('--upgrade', action='store_true', help='Upgrade only exact recognized v0.2.0/v0.3.0/v0.4.0, with backup')
+    parser.add_argument('--upgrade', action='store_true',
+                        help='Upgrade only exact recognized v0.2.0/v0.3.0/v0.4.0/v0.5.0, with backup')
     parser.add_argument('--rollback', type=Path, help='Restore the exact owned upgrade backup; refuses later edits')
     args = parser.parse_args()
     if args.rollback:

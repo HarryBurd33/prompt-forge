@@ -1,4 +1,14 @@
-# Prompt Forge v0.5.0 release handoff
+# Prompt Forge v0.6.0 release handoff
+
+The native instructions and [one-message starter](portable/start.txt) now assess the case for pursuing an idea during ordinary refinement. The [README example](README.md#find-out-whether-an-idea-is-worth-pursuing) illustrates an objection that changes the project. See the [matched Codex evaluation](evals/v0.6.0/REPORT.md) for observed behavior.
+
+The released candidate passed all eight Codex comparison cases and all 31 repository tests. All seven installed files matched the release package. The upgrade backup matched all seven files from v0.5.0. To restore it, pass the backup path printed by the installer to the [rollback command](docs/MIGRATION.md).
+
+## Product checks to revisit later
+
+The cross-product verification pass is **paused**. Qwen Chat answered the draft and correction, then requested a slider CAPTCHA during `Save a copyable brief.`. The outstanding free check is to verify the brief and restore it in a fresh Qwen chat. Kimi Instant completed the original quickstart. The separate K3.1 Pro check can be retried when capacity permits. Claude Code on the first-party subscription route and metered Amazon Ergo on Bedrock remain deferred. The [v0.5.0 report](docs/VALIDATION-v0.5.0.md#verification-deferred-for-payment) records the purchase and test steps. Resume these checks when the user reopens them.
+
+## Historical v0.5.0 release handoff
 
 Start with the [product quickstarts](README.md#start-here). Native installations load the canonical skill directory. One-chat users can copy [the first message](portable/start.txt) and replace its example idea before sending.
 

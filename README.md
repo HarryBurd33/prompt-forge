@@ -32,6 +32,8 @@ During ordinary refinement, Prompt Forge should take the idea seriously enough t
 
 Bring evidence, correct the objection, accept the tradeoff, or set the idea aside. If you keep going, the final prompt should reflect your choice. Say **Draft now** to carry a remaining uncertainty into the prompt as an assumption or a check. **Expert challenge** gives a promising or disputed idea a deeper review.
 
+For a decision record you can carry across models, the separate [Prompt Forge Harness](https://github.com/HarryBurd33/prompt-forge-harness) saves the interview locally, validates each review or draft, and exports the final prompt. It supports ordinary chat accounts through copy/paste, local model servers, and selected hosted APIs.
+
 ## Build a prompt with model assignments
 
 ```text

@@ -7,6 +7,8 @@
 - Prompt delivery or handoff destination; primary route and mixed handoff order:
 - Constraints and authorization scope:
 - Confirmed decisions:
+- If the idea was challenged, strongest objection and evidence for or against it:
+- Chosen approach or decision to stop, and what result would change that decision:
 - Proposed defaults / assumptions:
 - Evidence reported available / actually inspected / missing:
 - Four-part diagnosis when useful (practitioner action; raw material; method/tool; independent check):

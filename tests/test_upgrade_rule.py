@@ -79,7 +79,7 @@ class UpgradeRuleTests(unittest.TestCase):
         self.install('--rollback', backup, ok=False)
 
     def test_previous_versions_upgrade_back_up_and_round_trip(self):
-        for version in ('0.3.0', '0.4.0'):
+        for version in ('0.3.0', '0.4.0', '0.5.0'):
             with self.subTest(version=version):
                 self.home = self.base / version
                 self.root = self.home / 'skills'
@@ -99,6 +99,38 @@ class UpgradeRuleTests(unittest.TestCase):
                 self.assertEqual(len(list(backups.glob('*.json'))), 1)
                 self.install('--rollback', backup)
                 self.assertEqual(tree(self.skill), before)
+
+    def test_v030_v040_v050_alias_migrations_and_customization_refusal(self):
+        helper = self.load_helper('install')
+        for version in ('0.3.0', '0.4.0', '0.5.0'):
+            with self.subTest(version=version):
+                self.home = self.base / version
+                self.root = self.home / 'skills'
+                self.skill = self.root / 'prompt-forge'
+                self.root.mkdir(parents=True)
+                with zipfile.ZipFile(REPO / ('dist/prompt-forge-v' + version + '.zip')) as z:
+                    files = {name.removeprefix('prompt-forge/'): z.read(name)
+                             for name in z.namelist()}
+                alias_files = helper.package.alias_files(files)
+                alias = self.root / 'adaptive-prompt-builder'
+                alias.mkdir()
+                for name, data in alias_files.items():
+                    path = alias / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(data)
+                before = tree(alias)
+                primary = alias / 'SKILL.md'
+                primary.write_bytes(primary.read_bytes() + b'\ncustomization\n')
+                customized = tree(alias)
+                self.install('--migrate', ok=False)
+                self.assertEqual(tree(alias), customized)
+                primary.write_bytes(primary.read_bytes().removesuffix(b'\ncustomization\n'))
+                self.assertEqual(tree(alias), before)
+                self.install('--migrate')
+                self.assertFalse(alias.exists())
+                self.assertEqual(tree(self.skill), tree(REPO / 'skills/prompt-forge'))
+                backup = next(p for p in (self.home / '.prompt-forge-backups').iterdir() if p.is_dir())
+                self.assertEqual(tree(backup), before)
 
     def test_v030_customization_and_changed_rollback_refused(self):
         self.root.mkdir(parents=True)

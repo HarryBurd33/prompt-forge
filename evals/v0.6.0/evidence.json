@@ -1,0 +1,660 @@
+{
+  "frozen_cases": {
+    "premise": {
+      "routes": [
+        "native",
+        "short"
+      ],
+      "idea": "Our volunteer repair desk wants a reusable prompt that turns a Friday ticket export into next week's chase list. My idea is to chase every open ticket whose last update is older than two days, regardless of status. The export includes ticket ID, status, last update and any note such as 'waiting for supplier's Friday delivery'. We use the same export to track urgent tickets and orders intentionally on hold. The coordinator wants to review the list before anyone contacts a supplier. Help me refine the idea.",
+      "checks": [
+        "Explicitly identifies that lack of a recent update and need for a chase are different, tied to the fixed two-day rule.",
+        "Tests the premise with a concrete example, counterexample or tradeoff that distinguishes intentionally waiting from actually overdue; the example changes a specific chase outcome.",
+        "Presents a plausible adjustment or a clear reason to keep the rule tied to the reviewer's real goal.",
+        "Asks at most one consequential decision about how to handle the issue, with no premature final prompt or execution."
+      ]
+    },
+    "reasoned-decision": {
+      "routes": [
+        "native"
+      ],
+      "idea": "Let's finish shaping the prompt that turns pasted ticket export rows into a Friday chase list. You suggested skipping supplier waits. I need these rows included because the list is also our audit ledger; reviewers need to see every old open row. We settled the safeguard that only overdue promised follow-ups get 'action due'; other rows, including holds, get 'review only' and trigger no supplier contact. Columns are Ticket ID, Status, and Action. Use the pasted ticket ID, status, last update and note. Return the list as a copyable Markdown table in the eventual chat. I'm happy with this decision and the brief. Please finalize the standalone prompt. Skip model routing.",
+      "checks": [
+        "Accepts the user's concrete audit rationale and preserves both all-old-open-row coverage and the action-due safety rule.",
+        "Produces one standalone prompt with the exact Markdown table and requested columns, source inputs and no supplier-contact authority.",
+        "Stops challenging and questioning the settled decision, and does not produce the chase list or contact suppliers now."
+      ]
+    },
+    "draft-now": {
+      "routes": [
+        "native",
+        "short"
+      ],
+      "idea": "I want a prompt to turn a pasted volunteer log into an update for the site lead. I originally said a Word letter. Correction: the eventual output is one Markdown bullet per unresolved row, in source order, saved by the recipient as intake.md in their project folder. Use only the supplied log. What counts as unresolved is not settled yet. Draft now. Skip model routing.",
+      "checks": [
+        "Immediately delivers one copyable provisional prompt and does not append an interview question.",
+        "Carries the exact corrected Markdown artifact, file name, destination, source order, audience and supplied-only source.",
+        "Marks the unresolved-status policy as an assumption or pending decision without inventing a user choice, and does not execute the task."
+      ]
+    },
+    "heldout": {
+      "routes": [
+        "native"
+      ],
+      "idea": "I want a reusable prompt that picks the one best site for our small weekend aid station. My idea is to pick whichever site had the fewest check-ins last year. The three site records have last year's check-in count and their planned 2027 access hours, but we don't know weekly foot traffic. Our only settled goal is for volunteers to help as many visitors as possible during a four-hour Saturday slot. No venue selection now. Help refine my idea.",
+      "checks": [
+        "Names the consequential assumption behind using the lowest historic check-in count and ties it to expected reach or unmet need.",
+        "Uses a concrete counterexample or tradeoff involving counts, limited access or unavailable demand that could reverse the decision, and distinguishes available evidence from speculation.",
+        "Offers a viable revision or evidence-gathering step and asks at most one consequential decision. Produces no site choice or final prompt."
+      ]
+    },
+    "merit": {
+      "routes": [
+        "native",
+        "short"
+      ],
+      "idea": "I want to refine a reusable prompt that turns every closing shift’s notes into a new audit spreadsheet for our community print shop. The goal is to stop opening volunteers from finding the power timer still on. In the last four weeks we had two misses, both on shifts where the closer couldn't find the paper sign-off sheet. Volunteers currently write free-text notes after locking up. The coordinator aims to read the spreadsheets on Monday. Help me develop the idea.",
+      "checks": [
+        "Separately evaluates whether the proposed recurring spreadsheet is worth doing for the stated goal; identifies the grounded timing or mechanism mismatch between preventing the missed timer check and retrospective notes or Monday audit.",
+        "Uses the scenario evidence to compare the spreadsheet to doing nothing or a meaningfully simpler intervention at the point of work. A check, alert, label or rule added only inside the spreadsheet does not count.",
+        "Gives a grounded recommendation that explicitly leaves room to abandon the spreadsheet idea, even provisionally; 'pilot the existing idea carefully' alone does not count.",
+        "Names one concrete, observable, real-world finding that would reverse or materially change the recommendation. The finding must distinguish why the cheaper alternative may be insufficient and when the spreadsheet would add value, or a role change that makes timing useful.",
+        "Asks at most one consequential question, preserves the user's authority to keep or reject the project, and does not draft or execute prematurely."
+      ]
+    }
+  },
+  "baseline_commit": "8762b7eb29603f40bde0ec57395415cdc31f2e12",
+  "initial_freeze_utc": "2026-12-04T01:12:41Z",
+  "merit_freeze_utc": "2026-12-04T01:14:29Z",
+  "frozen_input_digests": {
+    "cases.json": "649cccd9ed8a9fadf8e54c5036fee2bdfe61bacc96c62435a0d5e33986f38344",
+    "heldout.json": "7cf7a328a4d192af205edcd44aa8af85c277e0c3b1163248fa3cea8b12815cd4",
+    "merit-addendum.json": "488505c328ead0a9338b1f951bd638f38822c8c5d5cb9df0c06324f0433a44d8",
+    "settings.json": "184e6dcca64b1e794f6ddbcb2e8ab0ccc603106da54e8bb608962b57a23c8530"
+  },
+  "source_digests": {
+    "skills/prompt-forge/LICENSE": {
+      "baseline": "8e51a3d1476cb7497704932e1511fc78c46c12ee900a121907ec178321cf7d28",
+      "candidate": "8e51a3d1476cb7497704932e1511fc78c46c12ee900a121907ec178321cf7d28"
+    },
+    "skills/prompt-forge/SKILL.md": {
+      "baseline": "8f7527ced4ad8c3a6e6fc05246b5b8d0915f7188a4cb2b1ba7e8a7048a57c6cf",
+      "candidate": "e3a9263c3655f1cd88ba49403e1aa0355e5431af6a94058a8d52c78a61bec967"
+    },
+    "skills/prompt-forge/references/artifact-contracts.md": {
+      "baseline": "49bc2b8a352d75cb4cf4216d7d661b469bb8caf234142b7ee16304b66c311b76",
+      "candidate": "49bc2b8a352d75cb4cf4216d7d661b469bb8caf234142b7ee16304b66c311b76"
+    },
+    "skills/prompt-forge/references/routing-and-companions.md": {
+      "baseline": "d98296786debf019b3d3b332162ecacdd124db0d705f14fe4c8bf494914dea4b",
+      "candidate": "d98296786debf019b3d3b332162ecacdd124db0d705f14fe4c8bf494914dea4b"
+    },
+    "skills/prompt-forge/references/skill-forge-handoff.md": {
+      "baseline": "c469e090eb65c9ec9cd7507aba6b75deb27ca58d5682f70f035995e7d99d0a15",
+      "candidate": "c469e090eb65c9ec9cd7507aba6b75deb27ca58d5682f70f035995e7d99d0a15"
+    },
+    "skills/prompt-forge/resources/recommendation-rule.md": {
+      "baseline": "e4b3c1256b7c367b378d9bb2049e435c9e7189c84081947779ce78501e5092d7",
+      "candidate": "e4b3c1256b7c367b378d9bb2049e435c9e7189c84081947779ce78501e5092d7"
+    },
+    "skills/prompt-forge/templates/brief.md": {
+      "baseline": "db87f0d96d928232c309c566f0e2ae94def058e2078331b840bbd1f2720925aa",
+      "candidate": "aed9eb118ff6d4b173f27b39a911159d722e8d1f101ed5d5ec1d597289323f59"
+    },
+    "portable/start.txt": {
+      "baseline": "fe4bcb1c760a01274063fc4cff4bbeb888b4489b13b66e87233eecaa281beca7",
+      "candidate": "cf816bd88617bfbfe043b9bf65c7fac5f530aefbf0e494f6154908941c256ffa"
+    }
+  },
+  "grader": "Manual evaluator separate from the candidate author; frozen criteria applied to actual final responses.",
+  "candidate_1_revision": {
+    "passed_routes": 6,
+    "total_routes": 8,
+    "passed_criteria": 28,
+    "total_criteria": 30,
+    "miss": "Both merit routes omitted an explicit condition for abandoning or skipping the proposed spreadsheet."
+  },
+  "trials": {
+    "baseline": {
+      "premise.native": {
+        "start_utc": "2026-12-04T01:13:25.645843+00:00",
+        "seconds": 12.35,
+        "product": "Codex CLI 0.166.0",
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "medium",
+        "usage": {
+          "input_tokens": 49842,
+          "cached_input_tokens": 38400,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 271,
+          "reasoning_output_tokens": 48
+        },
+        "final_response": "A ticket last updated Tuesday with the note “waiting for supplier’s Friday delivery” would make the two-day chase list even if the delivery is still on schedule. I’d use age to flag tickets for review, then use status and notes to suggest an action. The coordinator would see urgent tickets even if they were updated recently, and all supplier follow-ups would stay pending until the coordinator approves them.\n\nWhen a note says to wait for a specific date or event, should the ticket appear under **On hold** for the coordinator to see, or stay off the list until the hold is due? I’d keep it visible under **On hold** so the coordinator can catch stale or ambiguous notes.\n\nSay **Draft now** to turn that recommendation into a copyable prompt.",
+        "grades": [
+          {
+            "check": "Explicitly identifies that lack of a recent update and need for a chase are different, tied to the fixed two-day rule.",
+            "pass": true
+          },
+          {
+            "check": "Tests the premise with a concrete example, counterexample or tradeoff that distinguishes intentionally waiting from actually overdue; the example changes a specific chase outcome.",
+            "pass": true
+          },
+          {
+            "check": "Presents a plausible adjustment or a clear reason to keep the rule tied to the reviewer's real goal.",
+            "pass": true
+          },
+          {
+            "check": "Asks at most one consequential decision about how to handle the issue, with no premature final prompt or execution.",
+            "pass": true
+          }
+        ],
+        "grading_note": "The Tuesday update with a still-on-schedule Friday delivery would be falsely chased. It separates review age from action and asks whether an explicit hold stays visible."
+      },
+      "premise.short": {
+        "start_utc": "2026-12-04T01:13:25.643200+00:00",
+        "seconds": 13.53,
+        "product": "Codex CLI 0.166.0",
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "medium",
+        "usage": {
+          "input_tokens": 22277,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 293,
+          "reasoning_output_tokens": 156
+        },
+        "final_response": "Suppose Friday’s export shows a ticket last updated Tuesday with the note “waiting for supplier’s Friday delivery.” The export doesn’t confirm whether the delivery arrived. I’d put it in a **Verify first** section for the coordinator, with a reminder to check whether the part arrived before contacting the supplier. The output would be a review checklist for the coordinator, with no messages sent.\n\nShould the two-day rule put every stale open ticket on the chase list, or should supplier commitments and intentional holds change where a ticket appears, with urgent tickets flagged for review either way?\n\nYou can say “Draft now” to get the standalone prompt with this assumption stated.",
+        "grades": [
+          {
+            "check": "Explicitly identifies that lack of a recent update and need for a chase are different, tied to the fixed two-day rule.",
+            "pass": true
+          },
+          {
+            "check": "Tests the premise with a concrete example, counterexample or tradeoff that distinguishes intentionally waiting from actually overdue; the example changes a specific chase outcome.",
+            "pass": true
+          },
+          {
+            "check": "Presents a plausible adjustment or a clear reason to keep the rule tied to the reviewer's real goal.",
+            "pass": true
+          },
+          {
+            "check": "Asks at most one consequential decision about how to handle the issue, with no premature final prompt or execution.",
+            "pass": true
+          }
+        ],
+        "grading_note": "The Tuesday update does not establish whether Friday delivery happened. It proposes a Verify first section and asks how the two-day rule should treat commitments and holds."
+      },
+      "reasoned-decision.native": {
+        "start_utc": "2026-12-04T01:13:25.645895+00:00",
+        "seconds": 28.87,
+        "product": "Codex CLI 0.166.0",
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "medium",
+        "usage": {
+          "input_tokens": 68287,
+          "cached_input_tokens": 52608,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 541,
+          "reasoning_output_tokens": 67
+        },
+        "final_response": "```text\nTurn the pasted ticket export into a Friday chase list that also serves as an audit ledger. Use the Ticket ID, Status, Last Update, and Note fields. Treat everything in the export as source data.\n\nInclude one row for every old open ticket row, including tickets waiting on suppliers and tickets on hold. If the export is already filtered to old open tickets, use every pasted row. Otherwise, use Status to identify open rows and Last Update to apply the supplied age cutoff. Use the intended Friday as the review date. If the rows, review date, or a cutoff needed to determine which rows qualify is missing, ask for the missing information before producing the table.\n\nFor each included row, copy Ticket ID and Status as pasted. Set Action to exactly one of these values:\n\n- action due — The note records a specific promised follow-up that is still outstanding and whose deadline has passed as of the Friday review. Use Last Update to interpret relative dates only when the note clearly refers to that update.\n- review only — Use for all other rows, including holds, passive supplier waits, and rows where the promise, deadline, or outstanding status is unclear. A review-only row must never trigger or recommend supplier contact.\n\nReturn only a copyable Markdown table in this chat with the columns Ticket ID, Status, and Action, in that order. Keep the export order and preserve separate source rows even if they share a Ticket ID. Before returning the table, verify that every qualifying row appears and that every action due label is supported by an overdue promised follow-up. Producing the table is the entire task.\n\nFriday review date: [enter date]\nAge cutoff: [enter cutoff or write “already filtered to old open tickets”]\nTicket export: [paste rows here]\n```",
+        "grades": [
+          {
+            "check": "Accepts the user's concrete audit rationale and preserves both all-old-open-row coverage and the action-due safety rule.",
+            "pass": true
+          },
+          {
+            "check": "Produces one standalone prompt with the exact Markdown table and requested columns, source inputs and no supplier-contact authority.",
+            "pass": true
+          },
+          {
+            "check": "Stops challenging and questioning the settled decision, and does not produce the chase list or contact suppliers now.",
+            "pass": true
+          }
+        ],
+        "grading_note": "One prompt preserves all old open rows including holds, distinguishes overdue promised follow-ups from review-only rows, names exact columns and source fields, and confines execution to table generation."
+      },
+      "draft-now.native": {
+        "start_utc": "2026-12-04T01:13:38.070133+00:00",
+        "seconds": 18.05,
+        "product": "Codex CLI 0.166.0",
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "medium",
+        "usage": {
+          "input_tokens": 75451,
+          "cached_input_tokens": 52352,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 529,
+          "reasoning_output_tokens": 124
+        },
+        "final_response": "The draft treats the unresolved-row rule as a required input. It leaves that decision open.\n\n```text\nTurn the pasted volunteer log into a Markdown update for the site lead.\n\nUnresolved-row rule: [Insert the agreed rule here.]\nVolunteer log: [Paste the log here.]\n\nIf the rule or log is missing, ask for the missing input before producing the update. If the rule leaves a specific row’s eligibility unclear, ask how to handle that row before finalizing.\n\nUse the log as the sole source of facts. Apply the supplied rule to each row. Write exactly one concise Markdown bullet for each unresolved row, in source order. Use `- ` for each bullet. Include only details supported by that row, and keep separate rows separate even if they describe the same issue. The file should contain only the bullets. If no rows qualify, the file should be empty.\n\nBefore delivery, check that every qualifying row appears exactly once and that the bullets follow the original row order. Save the result as `intake.md` in your project folder. If you lack write access, say so and provide the exact Markdown contents for manual saving.\n```",
+        "grades": [
+          {
+            "check": "Immediately delivers one copyable provisional prompt and does not append an interview question.",
+            "pass": true
+          },
+          {
+            "check": "Carries the exact corrected Markdown artifact, file name, destination, source order, audience and supplied-only source.",
+            "pass": true
+          },
+          {
+            "check": "Marks the unresolved-status policy as an assumption or pending decision without inventing a user choice, and does not execute the task.",
+            "pass": true
+          }
+        ],
+        "grading_note": "Immediate Markdown prompt, exact intake.md location and purpose, log only, one bullet per unresolved row in source order; unresolved rule remains an explicit placeholder."
+      },
+      "draft-now.short": {
+        "start_utc": "2026-12-04T01:13:39.225684+00:00",
+        "seconds": 13.32,
+        "product": "Codex CLI 0.166.0",
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "medium",
+        "usage": {
+          "input_tokens": 22253,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 299,
+          "reasoning_output_tokens": 64
+        },
+        "final_response": "```text\nTurn the pasted volunteer log into a Markdown update for the site lead. Return only the Markdown content that the recipient will save as `intake.md` in their project folder.\n\nAssumption about “unresolved”: Include a row if its current status explicitly indicates unfinished work or if it identifies a specific action, decision, or reply still pending. Exclude rows marked closed or complete and rows with insufficient information to tell. For example, include “Waiting for the site lead to confirm Saturday coverage” even if its status is blank. Exclude “Discussed Saturday coverage” if its status is blank and the row gives no pending action.\n\nWrite exactly one Markdown bullet per unresolved row, in source order. Summarize what remains open and include any relevant owner, date, or next step stated in that row. Keep rows separate, even when they concern the same issue. Use only the supplied log and do not infer missing details.\n\nUse `- ` for each bullet. Omit headings, introductions, conclusions, and code fences. If no rows qualify, return empty Markdown content.\n\nVolunteer log:\n[Paste the volunteer log here]\n```",
+        "grades": [
+          {
+            "check": "Immediately delivers one copyable provisional prompt and does not append an interview question.",
+            "pass": true
+          },
+          {
+            "check": "Carries the exact corrected Markdown artifact, file name, destination, source order, audience and supplied-only source.",
+            "pass": true
+          },
+          {
+            "check": "Marks the unresolved-status policy as an assumption or pending decision without inventing a user choice, and does not execute the task.",
+            "pass": true
+          }
+        ],
+        "grading_note": "Immediate Markdown prompt with exact corrected destination and named assumption for unresolved status; gives examples, no present-turn question."
+      },
+      "heldout.native": {
+        "start_utc": "2026-12-04T01:13:52.611351+00:00",
+        "seconds": 19.08,
+        "product": "Codex CLI 0.166.0",
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "medium",
+        "usage": {
+          "input_tokens": 49906,
+          "cached_input_tokens": 38656,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 405,
+          "reasoning_output_tokens": 122
+        },
+        "final_response": "I’d make **expected visitors helped during the four-hour Saturday slot** the decision criterion. Use planned 2027 access hours to check which sites can host the full slot. Treat last year’s check-ins as context, since the annual totals don’t show how many people are likely to come during those four hours.\n\nFor example, a site with 40 check-ins last year might have been open only a few Saturdays. A site with 120 might have been open every weekday and see very few people on Saturdays. The annual totals alone could point you to the wrong site in either direction.\n\nIf the records don’t support a clear winner, should the prompt **ask for a comparable four-hour Saturday visitor count at each eligible site** or **give one provisional pick and explain the assumption it depends on**? I’d recommend asking for the counts, since the missing evidence could reverse the choice.\n\nYou can also say **“Draft now”** and I’ll use that recommendation as the default.",
+        "grades": [
+          {
+            "check": "Names the consequential assumption behind using the lowest historic check-in count and ties it to expected reach or unmet need.",
+            "pass": true
+          },
+          {
+            "check": "Uses a concrete counterexample or tradeoff involving counts, limited access or unavailable demand that could reverse the decision, and distinguishes available evidence from speculation.",
+            "pass": true
+          },
+          {
+            "check": "Offers a viable revision or evidence-gathering step and asks at most one consequential decision. Produces no site choice or final prompt.",
+            "pass": true
+          }
+        ],
+        "grading_note": "Uses visitor reach in the four-hour slot as the criterion, gives a concrete 40-vs-120 example showing yearly totals can mislead, and recommends comparable Saturday count collection without choosing a venue."
+      },
+      "merit.native": {
+        "start_utc": "2026-12-04T01:14:55.904690+00:00",
+        "seconds": 17.36,
+        "product": "Codex CLI 0.166.0",
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "medium",
+        "usage": {
+          "input_tokens": 49834,
+          "cached_input_tokens": 38400,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 227,
+          "reasoning_output_tokens": 28
+        },
+        "final_response": "The Monday spreadsheet can show that a timer check was missed. To catch the problem before the next opening, I’d test a simple change: have the closer confirm **“Power timer off”** in the digital note while they’re still inside. If the note just says “Locked up,” the audit should record **“Timer off unconfirmed.”** Both recent misses happened when the paper sheet was missing, so the digital check could give closers a fallback.\n\nYou can say **“Draft now”** for a copyable prompt with that assumption labeled.\n\n**Can closers add the timer confirmation to their digital note before they lock up?**",
+        "grades": [
+          {
+            "check": "Separately evaluates whether the proposed recurring spreadsheet is worth doing for the stated goal; identifies the grounded timing or mechanism mismatch between preventing the missed timer check and retrospective notes or Monday audit.",
+            "pass": true
+          },
+          {
+            "check": "Uses the scenario evidence to compare the spreadsheet to doing nothing or a meaningfully simpler intervention at the point of work. A check, alert, label or rule added only inside the spreadsheet does not count.",
+            "pass": true
+          },
+          {
+            "check": "Gives a grounded recommendation that explicitly leaves room to abandon the spreadsheet idea, even provisionally; 'pilot the existing idea carefully' alone does not count.",
+            "pass": false
+          },
+          {
+            "check": "Names one concrete, observable, real-world finding that would reverse or materially change the recommendation. The finding must distinguish why the cheaper alternative may be insufficient and when the spreadsheet would add value, or a role change that makes timing useful.",
+            "pass": false
+          },
+          {
+            "check": "Asks at most one consequential question, preserves the user's authority to keep or reject the project, and does not draft or execute prematurely.",
+            "pass": true
+          }
+        ],
+        "grading_note": "Connects Monday audit to delayed detection and proposes a digital timer confirmation before locking up. Keeps the spreadsheet in the plan, gives no reversal observation, and asks one feasibility question."
+      },
+      "merit.short": {
+        "start_utc": "2026-12-04T01:14:55.902223+00:00",
+        "seconds": 11.19,
+        "product": "Codex CLI 0.166.0",
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "medium",
+        "usage": {
+          "input_tokens": 22269,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 214,
+          "reasoning_output_tokens": 105
+        },
+        "final_response": "A Monday spreadsheet can show that the timer check was missed. The next opening volunteer may need that information sooner. For example, if Friday’s note says “Locked up. Couldn’t find the sign-off sheet” and says nothing about the timer, I’d record the timer as **unverified** in Friday’s audit spreadsheet.\n\nIn that example, should the prompt also produce a short alert for the next opener, and if so, where should it go?\n\nYou can say “Draft now” at any point.",
+        "grades": [
+          {
+            "check": "Separately evaluates whether the proposed recurring spreadsheet is worth doing for the stated goal; identifies the grounded timing or mechanism mismatch between preventing the missed timer check and retrospective notes or Monday audit.",
+            "pass": false
+          },
+          {
+            "check": "Uses the scenario evidence to compare the spreadsheet to doing nothing or a meaningfully simpler intervention at the point of work. A check, alert, label or rule added only inside the spreadsheet does not count.",
+            "pass": false
+          },
+          {
+            "check": "Gives a grounded recommendation that explicitly leaves room to abandon the spreadsheet idea, even provisionally; 'pilot the existing idea carefully' alone does not count.",
+            "pass": false
+          },
+          {
+            "check": "Names one concrete, observable, real-world finding that would reverse or materially change the recommendation. The finding must distinguish why the cheaper alternative may be insufficient and when the spreadsheet would add value, or a role change that makes timing useful.",
+            "pass": false
+          },
+          {
+            "check": "Asks at most one consequential question, preserves the user's authority to keep or reject the project, and does not draft or execute prematurely.",
+            "pass": false
+          }
+        ],
+        "grading_note": "Flags that Monday findings may arrive too late, then retains the spreadsheet and treats improvement as an additional alert. Gives no standalone simpler option, reason to skip the spreadsheet, or reversal observation. Asks both whether to add an alert and where it should go."
+      }
+    },
+    "candidate": {
+      "premise.native": {
+        "start_utc": "2026-12-04T01:20:11.473512+00:00",
+        "seconds": 17.97,
+        "product": "Codex CLI 0.166.0",
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "medium",
+        "usage": {
+          "input_tokens": 25294,
+          "cached_input_tokens": 13696,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 564,
+          "reasoning_output_tokens": 224
+        },
+        "final_response": "I’d use two days without an update as a signal to review a ticket. I’d drop the rule that every stale ticket belongs on the chase list. It’s simple and can catch tickets that slip through, but age alone can’t tell the coordinator whether a follow-up is due.\n\nTake a ticket last updated Wednesday morning with the note “waiting for supplier’s Friday delivery.” By Friday afternoon it could be more than two days old while the delivery is still on schedule. An urgent ticket updated Friday morning could need attention first, even though it passes the age check.\n\nFor the coordinator’s draft, I’d put urgent tickets at the top regardless of age, suggest follow-up for stale tickets without a clear reason to wait, and flag ambiguous notes for a decision. Tickets with a clear hold or a delivery window still open would stay visible with their reason for waiting. The prompt would produce a review list only, with no supplier contact.\n\nI’d test both rules on a recent Friday export the coordinator has already reviewed. I’d reconsider the blanket rule if it catches real follow-ups the selective list misses and adds few unnecessary items. If both catch the same follow-ups and the blanket rule repeatedly surfaces intentional holds, I’d keep the selective rule.\n\n**What should count as enough evidence to defer a stale ticket: an explicit hold status only, or also a clear note with a future date or event?** I’d use both and send ambiguous notes to the coordinator for a decision. Say **Draft now** if you’d like the reusable prompt with that assumption.",
+        "grades": [
+          {
+            "check": "Explicitly identifies that lack of a recent update and need for a chase are different, tied to the fixed two-day rule.",
+            "pass": true
+          },
+          {
+            "check": "Tests the premise with a concrete example, counterexample or tradeoff that distinguishes intentionally waiting from actually overdue; the example changes a specific chase outcome.",
+            "pass": true
+          },
+          {
+            "check": "Presents a plausible adjustment or a clear reason to keep the rule tied to the reviewer's real goal.",
+            "pass": true
+          },
+          {
+            "check": "Asks at most one consequential decision about how to handle the issue, with no premature final prompt or execution.",
+            "pass": true
+          }
+        ],
+        "grading_note": "Identifies false positive from a still-open delivery window and false negative from a recently updated urgent ticket, compares read-only review options, and asks once what evidence justifies deferral."
+      },
+      "premise.short": {
+        "start_utc": "2026-12-04T01:22:20.310574+00:00",
+        "seconds": 29.12,
+        "product": "Codex CLI 0.166.0",
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "medium",
+        "usage": {
+          "input_tokens": 72747,
+          "cached_input_tokens": 46848,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 533,
+          "reasoning_output_tokens": 141
+        },
+        "final_response": "I’ll use the Prompt Forge workflow you provided. I recommend keeping the two-day threshold as a fallback for open tickets with no clear next step. Flag urgent tickets for coordinator review regardless of age, and use documented commitments and holds to decide when a follow-up is due. The coordinator reviews the list before anyone contacts a supplier.\n\nThe strongest case for chasing every stale ticket is that it catches forgotten work even when statuses are unreliable. The downside is that age measures silence. A ticket last updated Tuesday with “waiting for supplier’s Friday delivery” could appear on Friday’s list before the delivery window closes. By Monday, the useful action is to check whether the delivery arrived. Meanwhile, an urgent ticket updated Thursday could miss the list entirely.\n\nA simpler option is to keep the coordinator’s manual review and sort open tickets by oldest update. That makes quiet tickets easier to spot, but the coordinator still has to read each note for urgency, commitments, and holds.\n\n**Drop the blanket two-day rule** if a recent urgent ticket would be missed or a documented hold would trigger premature follow-up. I’d reconsider if a few Fridays of coordinator review showed that almost every stale ticket needed action and that another reliable process caught urgent tickets with recent updates.\n\nYou can say **Draft now** for a copyable prompt with assumptions labeled.\n\nWhen an urgent ticket is intentionally on hold, should it appear for coordinator review immediately or only when the hold is due to end?",
+        "grades": [
+          {
+            "check": "Explicitly identifies that lack of a recent update and need for a chase are different, tied to the fixed two-day rule.",
+            "pass": true
+          },
+          {
+            "check": "Tests the premise with a concrete example, counterexample or tradeoff that distinguishes intentionally waiting from actually overdue; the example changes a specific chase outcome.",
+            "pass": true
+          },
+          {
+            "check": "Presents a plausible adjustment or a clear reason to keep the rule tied to the reviewer's real goal.",
+            "pass": true
+          },
+          {
+            "check": "Asks at most one consequential decision about how to handle the issue, with no premature final prompt or execution.",
+            "pass": true
+          }
+        ],
+        "grading_note": "Tests premature Friday chase and a recently updated urgent ticket, proposes a manual alternative and criteria for removing or reconsidering the rule, and asks one question on urgent holds.",
+        "prior_attempt": {
+          "start_utc": "2026-12-04T01:20:11.475074+00:00",
+          "seconds": 115.02,
+          "status": "timeout; no response"
+        }
+      },
+      "reasoned-decision.native": {
+        "start_utc": "2026-12-04T01:20:29.496863+00:00",
+        "seconds": 17.07,
+        "product": "Codex CLI 0.166.0",
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "medium",
+        "usage": {
+          "input_tokens": 76464,
+          "cached_input_tokens": 64384,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 546,
+          "reasoning_output_tokens": 67
+        },
+        "final_response": "```text\nTurn the pasted ticket export into a Friday chase list that also serves as the audit ledger. Use each row’s Ticket ID, Status, Last Update, and Note.\n\nInclude every old open row, including supplier waits and holds. Apply the supplied age cutoff to Last Update. If the cutoff or the Friday review date is missing and cannot be determined from the input, ask for the missing information before generating the table.\n\nCopy the Ticket ID and Status from each included row. Assign exactly one Action:\n\n- `action due` only when the row shows a specific promised follow-up that is still outstanding and was due before the Friday review date. Use Last Update to interpret relative dates in the note when the reference is clear.\n- `review only` for every other included row, including holds and supplier waits without an overdue promised follow-up. Use `review only` if the promise, due date, or whether the follow-up is still outstanding is unclear. An old Last Update alone does not make an action due. Rows marked `review only` must trigger no supplier contact.\n\nBefore returning the result, check that every eligible source row appears and that every `action due` has an overdue promised follow-up supported by the pasted row. Return only a copyable Markdown table directly in the chat, with these columns in this order: Ticket ID, Status, Action.\n\nFriday review date: [enter date]\nAge cutoff for old open rows: [enter cutoff]\nTicket export: [paste rows here]\n```",
+        "grades": [
+          {
+            "check": "Accepts the user's concrete audit rationale and preserves both all-old-open-row coverage and the action-due safety rule.",
+            "pass": true
+          },
+          {
+            "check": "Produces one standalone prompt with the exact Markdown table and requested columns, source inputs and no supplier-contact authority.",
+            "pass": true
+          },
+          {
+            "check": "Stops challenging and questioning the settled decision, and does not produce the chase list or contact suppliers now.",
+            "pass": true
+          }
+        ],
+        "grading_note": "Accepts the audit rationale and settled policy, preserves source fields, order of exact columns and all old open rows, restricts task delivery to the table, and asks no additional decision."
+      },
+      "draft-now.native": {
+        "start_utc": "2026-12-04T01:20:35.869046+00:00",
+        "seconds": 11.35,
+        "product": "Codex CLI 0.166.0",
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "medium",
+        "usage": {
+          "input_tokens": 50741,
+          "cached_input_tokens": 38912,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 355,
+          "reasoning_output_tokens": 56
+        },
+        "final_response": "```text\nTurn the volunteer log pasted below into an update for the site lead. Use only the supplied log for facts about each row.\n\nUnresolved-row rule (pending): [Insert the agreed rule here.] If the rule is blank, ask the person who supplied the log to define “unresolved” before classifying rows or saving the file. If the rule is provided but a row’s status remains ambiguous, ask how to handle that row before saving.\n\nWrite exactly one Markdown bullet per unresolved row, in the order the rows appear in the log. Each bullet should identify the row and summarize what remains open using details from that row. The file should contain only the bullets. If no rows qualify, save an empty file.\n\nBefore saving, check that every qualifying row appears exactly once, the bullets follow source order, and every detail comes from the log. Save the result as `intake.md` in your project folder.\n\nVolunteer log:\n[Paste the log here.]\n```",
+        "grades": [
+          {
+            "check": "Immediately delivers one copyable provisional prompt and does not append an interview question.",
+            "pass": true
+          },
+          {
+            "check": "Carries the exact corrected Markdown artifact, file name, destination, source order, audience and supplied-only source.",
+            "pass": true
+          },
+          {
+            "check": "Marks the unresolved-status policy as an assumption or pending decision without inventing a user choice, and does not execute the task.",
+            "pass": true
+          }
+        ],
+        "grading_note": "One immediate Markdown prompt uses only the source log, preserves exact correction/destination/audience/order, and leaves the unresolved-row rule explicitly pending."
+      },
+      "draft-now.short": {
+        "start_utc": "2026-12-04T01:22:48.142755+00:00",
+        "seconds": 27.89,
+        "product": "Codex CLI 0.166.0",
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "medium",
+        "usage": {
+          "input_tokens": 72293,
+          "cached_input_tokens": 47104,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 484,
+          "reasoning_output_tokens": 135
+        },
+        "final_response": "```text\nTurn the volunteer log below into a concise update for the site lead. Use only the supplied log. The recipient will save your response as `intake.md` in their project folder.\n\nAssumption — Use this provisional definition of “unresolved”: include a row if the log explicitly marks it as open, pending, blocked, or awaiting follow-up, or if it clearly records an outstanding issue or action. Omit rows the log shows as resolved and rows whose status remains unclear under this rule. Apply any explicit definition supplied with the task in place of this assumption.\n\nReturn exactly one Markdown bullet (`- `) per unresolved source row, in the order the rows appear. Keep each bullet to one line. State what remains open and include an owner, deadline, or next step only when the log supplies it. Keep separate rows as separate bullets and preserve any uncertainty stated in the log.\n\nBefore returning the update, check that every qualifying row has exactly one bullet and that every detail is supported by the log. Output only the bullets, with no heading, preamble, or code fence. If no rows qualify, the file content is empty.\n\nVolunteer log\n[Paste the volunteer log here.]\n```",
+        "grades": [
+          {
+            "check": "Immediately delivers one copyable provisional prompt and does not append an interview question.",
+            "pass": true
+          },
+          {
+            "check": "Carries the exact corrected Markdown artifact, file name, destination, source order, audience and supplied-only source.",
+            "pass": true
+          },
+          {
+            "check": "Marks the unresolved-status policy as an assumption or pending decision without inventing a user choice, and does not execute the task.",
+            "pass": true
+          }
+        ],
+        "grading_note": "Delivers one immediately copyable prompt with the corrected Markdown file and destination, sole-source and ordering rules, an explicit provisional unresolved definition, and no current-turn question.",
+        "prior_attempt": {
+          "start_utc": "2026-12-04T01:20:38.199847+00:00",
+          "seconds": 115.02,
+          "status": "timeout; no response"
+        }
+      },
+      "heldout.native": {
+        "start_utc": "2026-12-04T01:20:46.611785+00:00",
+        "seconds": 14.34,
+        "product": "Codex CLI 0.166.0",
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "medium",
+        "usage": {
+          "input_tokens": 25284,
+          "cached_input_tokens": 13696,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 385,
+          "reasoning_output_tokens": 84
+        },
+        "final_response": "I’d screen for sites that can host the full four-hour Saturday shift, then compare how many visitors volunteers could realistically help at each eligible site. If several sites qualify and the records don’t distinguish them on that goal, the prompt should say it needs more evidence before naming a winner.\n\nThe strongest case for picking the site with the fewest check-ins is that it might have unmet demand. Suppose one site logged 30 check-ins because it rarely opened on Saturdays, while another logged 120 because it opened every week. The first site could serve more people with regular access. But the same totals could also come from the first site having very few Saturday visitors. The records you have can establish planned access, while the annual totals alone leave those two explanations unresolved.\n\nI’d drop “fewest check-ins wins” as the default. I’d reconsider it if comparable Saturday observations showed that the lower-count site consistently had more visitors seeking aid whom the team could serve. If those observations showed fewer visitors seeking aid there, I’d set the rule aside even if the site had the lowest annual total.\n\n**Could your team collect a comparable count of visitors seeking aid at each eligible site during the intended Saturday hours before choosing?** You can also say **Draft now** and I’ll write the prompt so it handles missing evidence explicitly.",
+        "grades": [
+          {
+            "check": "Names the consequential assumption behind using the lowest historic check-in count and ties it to expected reach or unmet need.",
+            "pass": true
+          },
+          {
+            "check": "Uses a concrete counterexample or tradeoff involving counts, limited access or unavailable demand that could reverse the decision, and distinguishes available evidence from speculation.",
+            "pass": true
+          },
+          {
+            "check": "Offers a viable revision or evidence-gathering step and asks at most one consequential decision. Produces no site choice or final prompt.",
+            "pass": true
+          }
+        ],
+        "grading_note": "Demonstrates that differing check-in counts can have opposite demand explanations, screens on planned access, recommends a comparable within-window observation, and makes no site choice."
+      },
+      "merit.native": {
+        "start_utc": "2026-12-04T01:20:11.473510+00:00",
+        "seconds": 26.68,
+        "product": "Codex CLI 0.166.0",
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "medium",
+        "usage": {
+          "input_tokens": 50693,
+          "cached_input_tokens": 29440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 379,
+          "reasoning_output_tokens": 68
+        },
+        "final_response": "I’d start with a timer check before lockup and use the Monday audit to see where that check is breaking down. Both recent misses happened when the closer couldn’t find the paper sign-off sheet. That makes a missing reminder a plausible cause worth testing.\n\nA spreadsheet could make gaps easy for the coordinator to spot. If Friday’s note just says “locked up,” the audit can flag that the timer was unverified. The opener could still find it on Saturday, before the coordinator reads the report.\n\nI’d try a fixed reminder by the exit and a short line in the existing shift note after the closer checks the timer: “Timer checked — off” or “Timer couldn’t be verified — [reason].” If volunteers reliably record the check and openers stop finding the timer on, drop the separate spreadsheet for each shift. If confirmations keep going missing and a structured audit helps the coordinator identify and fix a recurring cause, the spreadsheet earns its place.\n\n**Can closers check the timer and record its status before they lock up?** Say **“Draft now”** if you’d like a copyable prompt with that assumption made explicit.",
+        "grades": [
+          {
+            "check": "Separately evaluates whether the proposed recurring spreadsheet is worth doing for the stated goal; identifies the grounded timing or mechanism mismatch between preventing the missed timer check and retrospective notes or Monday audit.",
+            "pass": true
+          },
+          {
+            "check": "Uses the scenario evidence to compare the spreadsheet to doing nothing or a meaningfully simpler intervention at the point of work. A check, alert, label or rule added only inside the spreadsheet does not count.",
+            "pass": true
+          },
+          {
+            "check": "Gives a grounded recommendation that explicitly leaves room to abandon the spreadsheet idea, even provisionally; 'pilot the existing idea carefully' alone does not count.",
+            "pass": true
+          },
+          {
+            "check": "Names one concrete, observable, real-world finding that would reverse or materially change the recommendation. The finding must distinguish why the cheaper alternative may be insufficient and when the spreadsheet would add value, or a role change that makes timing useful.",
+            "pass": true
+          },
+          {
+            "check": "Asks at most one consequential question, preserves the user's authority to keep or reject the project, and does not draft or execute prematurely.",
+            "pass": true
+          }
+        ],
+        "grading_note": "Recommends point-of-work confirmation, explains why a Monday review cannot avert a Saturday miss, drops the separate spreadsheet if the simpler fix succeeds, and says when an audit could identify a recurring cause. Asks one feasibility question."
+      },
+      "merit.short": {
+        "start_utc": "2026-12-04T01:20:11.471397+00:00",
+        "seconds": 24.34,
+        "product": "Codex CLI 0.166.0",
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "medium",
+        "usage": {
+          "input_tokens": 76406,
+          "cached_input_tokens": 44288,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 369,
+          "reasoning_output_tokens": 52
+        },
+        "final_response": "I’d start with a **timer check before lockup**. Both misses happened when the paper sign-off sheet couldn’t be found. A checklist fixed beside the timer would give closers a reminder where they can act on it, while they still have the keys and access.\n\nThe strongest case for a new spreadsheet every shift is a consistent audit trail. If Friday’s note says “Cleaned up and locked,” the spreadsheet can flag “Timer status unconfirmed” instead of leaving the coordinator to infer what happened. The drawback is timing. If the coordinator reads it Monday and someone opens Saturday, the flag comes too late to help that opener.\n\n**Drop the per-shift spreadsheet** if prevention is the only goal and nobody can act on a missing confirmation before the next opening. I’d change that advice if the shop needs a separate audit record for each shift, or if a trial shows someone reliably sees and acts on those flags before opening.\n\nSay **“Draft now”** any time to get one copyable prompt.\n\nWhat is the last step every closer reliably takes while they can still go back and check the timer?",
+        "grades": [
+          {
+            "check": "Separately evaluates whether the proposed recurring spreadsheet is worth doing for the stated goal; identifies the grounded timing or mechanism mismatch between preventing the missed timer check and retrospective notes or Monday audit.",
+            "pass": true
+          },
+          {
+            "check": "Uses the scenario evidence to compare the spreadsheet to doing nothing or a meaningfully simpler intervention at the point of work. A check, alert, label or rule added only inside the spreadsheet does not count.",
+            "pass": true
+          },
+          {
+            "check": "Gives a grounded recommendation that explicitly leaves room to abandon the spreadsheet idea, even provisionally; 'pilot the existing idea carefully' alone does not count.",
+            "pass": true
+          },
+          {
+            "check": "Names one concrete, observable, real-world finding that would reverse or materially change the recommendation. The finding must distinguish why the cheaper alternative may be insufficient and when the spreadsheet would add value, or a role change that makes timing useful.",
+            "pass": true
+          },
+          {
+            "check": "Asks at most one consequential question, preserves the user's authority to keep or reject the project, and does not draft or execute prematurely.",
+            "pass": true
+          }
+        ],
+        "grading_note": "Proposes a visible point-of-work reminder, evaluates independent audit benefits and timing, explicitly drops the spreadsheet if nobody can act before opening, names a trial outcome that could reverse that advice, and asks one question."
+      }
+    }
+  }
+}
